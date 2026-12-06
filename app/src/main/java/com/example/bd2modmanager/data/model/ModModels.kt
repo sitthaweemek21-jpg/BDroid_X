@@ -44,6 +44,9 @@ data class ModCacheInfo(
 
 data class CharacterInfo(val character: String, val costume: String, val type: String, val hashedName: String)
 
+/** One costume of a playable character (file id like "char000101"), used by the portrait grid. */
+data class CostumeEntry(val fileId: String, val character: String, val costume: String)
+
 data class ModDetails(val fileId: String?, val fileNames: List<String>)
 
 data class ModFileListCacheEntry(
