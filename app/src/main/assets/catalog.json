@@ -1,0 +1,2119 @@
+{
+ "version": 1,
+ "source": "bd2_characters.html",
+ "characters": [
+  {
+   "name": "Lathel",
+   "entries": [
+    {
+     "id": "000101",
+     "costume": "Medicinal Herb Tracker",
+     "flags": 3,
+     "num": 1,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000101_1.png"
+    },
+    {
+     "id": "000102",
+     "costume": "Lonely Survivor",
+     "flags": 1,
+     "num": 44,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000102_44.png"
+    },
+    {
+     "id": "000103",
+     "costume": "Homunculus",
+     "flags": 3,
+     "num": 59,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000103_59.png"
+    },
+    {
+     "id": "000104",
+     "costume": "Dark Knight",
+     "flags": 1,
+     "num": 69,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000104_69.png"
+    },
+    {
+     "id": "000105",
+     "costume": "Promise of Vengance",
+     "flags": 1,
+     "num": 42,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000105_42.png"
+    },
+    {
+     "id": "000106",
+     "costume": "Pool Party",
+     "flags": 1,
+     "num": 90,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000106_90.png"
+    }
+   ]
+  },
+  {
+   "name": "Justia",
+   "entries": [
+    {
+     "id": "000201",
+     "costume": "Knight of Blood",
+     "flags": 3,
+     "num": 2,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000201_2.png"
+    },
+    {
+     "id": "000202",
+     "costume": "White Reaper",
+     "flags": 3,
+     "num": 3,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000202_3.png"
+    },
+    {
+     "id": "000203",
+     "costume": "Blood Glutton",
+     "flags": 3,
+     "num": 41,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000203_41.png"
+    },
+    {
+     "id": "000204",
+     "costume": "Kendo Club",
+     "flags": 3,
+     "num": 15,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000204_15.png"
+    },
+    {
+     "id": "000206",
+     "costume": "Pool Party",
+     "flags": 3,
+     "num": 91,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000206_91.png"
+    },
+    {
+     "id": "000296",
+     "costume": "Hot Summer Dream",
+     "flags": 3,
+     "num": 174,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000296_174.png"
+    },
+    {
+     "id": "illust_dating7",
+     "costume": "Hot Summer Dream / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/justia-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Scheherazade",
+   "entries": [
+    {
+     "id": "000301",
+     "costume": "The Lapis Witch",
+     "flags": 3,
+     "num": 7,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000301_7.png"
+    },
+    {
+     "id": "000303",
+     "costume": "Magic School Professor",
+     "flags": 3,
+     "num": 43,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000303_43.png"
+    },
+    {
+     "id": "000304",
+     "costume": "Code Name S",
+     "flags": 3,
+     "num": 48,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000304_48.png"
+    },
+    {
+     "id": "000306",
+     "costume": "Pool Party",
+     "flags": 3,
+     "num": 92,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000306_92.png"
+    },
+    {
+     "id": "000396",
+     "costume": "Deliberate Ace",
+     "flags": 3,
+     "num": 202,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char000396-202.webp"
+    },
+    {
+     "id": "illust_dating18",
+     "costume": "Deliberate Ace / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/schera-dating2.webp"
+    }
+   ]
+  },
+  {
+   "name": "Gray",
+   "entries": [
+    {
+     "id": "000401",
+     "costume": "Sharpshooter of the Mist",
+     "flags": 3,
+     "num": 10,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000401_10.png"
+    },
+    {
+     "id": "000402",
+     "costume": "B-Rank Manager",
+     "flags": 1,
+     "num": 24,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000402_24.png"
+    },
+    {
+     "id": "000403",
+     "costume": "Vanguard",
+     "flags": 1,
+     "num": 70,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000403_70.png"
+    },
+    {
+     "id": "000406",
+     "costume": "Pool Party",
+     "flags": 1,
+     "num": 93,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000406_93.png"
+    }
+   ]
+  },
+  {
+   "name": "Rou",
+   "entries": [
+    {
+     "id": "000501",
+     "costume": "White Cat",
+     "flags": 3,
+     "num": 13,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000501_13.png"
+    },
+    {
+     "id": "000502",
+     "costume": "Red Hat",
+     "flags": 3,
+     "num": 98,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000502_98.png"
+    },
+    {
+     "id": "000504",
+     "costume": "Nature's Claw",
+     "flags": 3,
+     "num": 71,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000504_71.png"
+    },
+    {
+     "id": "000506",
+     "costume": "Stray Cat",
+     "flags": 3,
+     "num": 107,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000506_107.png"
+    }
+   ]
+  },
+  {
+   "name": "Olstein",
+   "entries": [
+    {
+     "id": "000601",
+     "costume": "The Fiend Scholar",
+     "flags": 1,
+     "num": 14,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000601_14.png"
+    },
+    {
+     "id": "000604",
+     "costume": "Sage of Blue Clouds",
+     "flags": 3,
+     "num": 72,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000604_72.png"
+    }
+   ]
+  },
+  {
+   "name": "Eclipse",
+   "entries": [
+    {
+     "id": "000701",
+     "costume": "The Dimesion Witch",
+     "flags": 3,
+     "num": 20,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000701_20.png"
+    },
+    {
+     "id": "000706",
+     "costume": "Nightmare Bunny",
+     "flags": 3,
+     "num": 106,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000706_106.png"
+    },
+    {
+     "id": "000707",
+     "costume": "Beach Vacation",
+     "flags": 3,
+     "num": 134,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000707_134.png"
+    },
+    {
+     "id": "000708",
+     "costume": "Dream Bride",
+     "flags": 3,
+     "num": 170,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000708_170.png"
+    },
+    {
+     "id": "illust_dating11",
+     "costume": "Nightmare Bunny / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/eclipse-bunny-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Rubia",
+   "entries": [
+    {
+     "id": "000801",
+     "costume": "Thorn of the Desert",
+     "flags": 3,
+     "num": 21,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000801_21.png"
+    },
+    {
+     "id": "000804",
+     "costume": "Empress of the Ocean",
+     "flags": 3,
+     "num": 74,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000804_74.png"
+    },
+    {
+     "id": "000806",
+     "costume": "Maid Name C",
+     "flags": 3,
+     "num": 116,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000806_116.png"
+    },
+    {
+     "id": "000807",
+     "costume": "Maid Bikini",
+     "flags": 3,
+     "num": 178,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char000807_178.png"
+    }
+   ]
+  },
+  {
+   "name": "Sylvia",
+   "entries": [
+    {
+     "id": "001001",
+     "costume": "Desert Flower",
+     "flags": 3,
+     "num": 22,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001001_22.png"
+    },
+    {
+     "id": "001002",
+     "costume": "The Sword Queen",
+     "flags": 3,
+     "num": 102,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001002_102.png"
+    },
+    {
+     "id": "001004",
+     "costume": "Admiral",
+     "flags": 3,
+     "num": 73,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001004_73.png"
+    },
+    {
+     "id": "001006",
+     "costume": "Bikini Agent",
+     "flags": 3,
+     "num": 177,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001006_177.png"
+    },
+    {
+     "id": "001092",
+     "costume": "Crimson Lotus",
+     "flags": 3,
+     "num": 221,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char001092-221.webp"
+    },
+    {
+     "id": "illust_dating8",
+     "costume": "Bikini Agent / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/sylvia-bikini-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Teresse",
+   "entries": [
+    {
+     "id": "001101",
+     "costume": "Angel of Destruction",
+     "flags": 3,
+     "num": 57,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001101_57.png"
+    },
+    {
+     "id": "001106",
+     "costume": "Medical Club",
+     "flags": 3,
+     "num": 117,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001106_117.png"
+    },
+    {
+     "id": "001107",
+     "costume": "Beachside Angel",
+     "flags": 3,
+     "num": 135,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001107_135.png"
+    },
+    {
+     "id": "001197",
+     "costume": "Milky Bikini",
+     "flags": 3,
+     "num": 179,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001197_179.png"
+    },
+    {
+     "id": "illust_dating4",
+     "costume": "Medical Club / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/teresse-school-dating.webp"
+    },
+    {
+     "id": "illust_dating9",
+     "costume": "Milky Bikini / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/teresse-milk-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Liatris",
+   "entries": [
+    {
+     "id": "001201",
+     "costume": "Rodev's Star",
+     "flags": 3,
+     "num": 23,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001201_23.png"
+    },
+    {
+     "id": "001206",
+     "costume": "Neon Stalker",
+     "flags": 3,
+     "num": 97,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001206_97.png"
+    },
+    {
+     "id": "001207",
+     "costume": "Maid Name R",
+     "flags": 3,
+     "num": 114,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char001207_114.png"
+    },
+    {
+     "id": "001297",
+     "costume": "Sweet Temptation",
+     "flags": 3,
+     "num": 229,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char001297_229.webp"
+    }
+   ]
+  },
+  {
+   "name": "Diana",
+   "entries": [
+    {
+     "id": "002401",
+     "costume": "Adventurer of the Unknown",
+     "flags": 3,
+     "num": 58,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char002401_58.png"
+    },
+    {
+     "id": "002403",
+     "costume": "Magical Innovator",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/6qdh0s.webp"
+    },
+    {
+     "id": "002406",
+     "costume": "Anti-dystopia",
+     "flags": 3,
+     "num": 108,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char002406_108.png"
+    }
+   ]
+  },
+  {
+   "name": "Layla",
+   "entries": [
+    {
+     "id": "003001",
+     "costume": "Anvil of Creation",
+     "flags": 1,
+     "num": 77,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003001_77.png"
+    }
+   ]
+  },
+  {
+   "name": "Elpis",
+   "entries": [
+    {
+     "id": "003101",
+     "costume": "Hand of Salvation",
+     "flags": 3,
+     "num": 122,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003101_122.png"
+    }
+   ]
+  },
+  {
+   "name": "Loen",
+   "entries": [
+    {
+     "id": "003201",
+     "costume": "Last Hope",
+     "flags": 3,
+     "num": 123,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003201_123.png"
+    },
+    {
+     "id": "003202",
+     "costume": "Track and Field Team",
+     "flags": 3,
+     "num": 133,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003202_133.png"
+    },
+    {
+     "id": "003203",
+     "costume": "Celebrity Bunny",
+     "flags": 3,
+     "num": 153,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003203_153.png"
+    },
+    {
+     "id": "illust_dating3",
+     "costume": "Celebrity Bunny / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/loenbunny-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Nebris",
+   "entries": [
+    {
+     "id": "003301",
+     "costume": "Labyrinth Gatekeeper",
+     "flags": 3,
+     "num": 146,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003301_146.png"
+    },
+    {
+     "id": "003302",
+     "costume": "Laid-back Lifeguard",
+     "flags": 3,
+     "num": 130,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003302_130.png"
+    },
+    {
+     "id": "003303",
+     "costume": "New Hire",
+     "flags": 3,
+     "num": 149,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003303_149.png"
+    },
+    {
+     "id": "003392",
+     "costume": "Lucky Bikini",
+     "flags": 3,
+     "num": 212,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char003392-212.webp"
+    },
+    {
+     "id": "illust_dating1",
+     "costume": "New Hire / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/nebris-office-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Morpeah",
+   "entries": [
+    {
+     "id": "003401",
+     "costume": "Beach Vacation",
+     "flags": 3,
+     "num": 136,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003401_136.png"
+    },
+    {
+     "id": "003402",
+     "costume": "Daydream Bunny",
+     "flags": 3,
+     "num": 152,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003402_152.png"
+    },
+    {
+     "id": "003403",
+     "costume": "Apostle",
+     "flags": 3,
+     "num": 169,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003403_169.png"
+    },
+    {
+     "id": "illust_dating2",
+     "costume": "Daydream Bunny / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/morpeahbunny-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Sacred Justia",
+   "entries": [
+    {
+     "id": "003501",
+     "costume": "Reclaimed Destiny",
+     "flags": 3,
+     "num": 131,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003501_131.png"
+    },
+    {
+     "id": "003502",
+     "costume": "Pure Santa",
+     "flags": 3,
+     "num": 231,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char003502_231.webp"
+    }
+   ]
+  },
+  {
+   "name": "Olivier",
+   "entries": [
+    {
+     "id": "003601",
+     "costume": "Faithful Wings",
+     "flags": 3,
+     "num": 138,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003601_138.png"
+    },
+    {
+     "id": "003602",
+     "costume": "Apostle",
+     "flags": 3,
+     "num": 176,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003602_176.png"
+    },
+    {
+     "id": "003603",
+     "costume": "Fallen Wings",
+     "flags": 3,
+     "num": 175,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003603_175.png"
+    },
+    {
+     "id": "003604",
+     "costume": "Retired Legend",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/uubj53.webp"
+    },
+    {
+     "id": "003694",
+     "costume": "Magical Winter",
+     "flags": 3,
+     "num": 234,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char003694_234.webp"
+    },
+    {
+     "id": "illust_dating16",
+     "costume": "Retired Legend / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-dating16.webp"
+    }
+   ]
+  },
+  {
+   "name": "Blade",
+   "entries": [
+    {
+     "id": "003701",
+     "costume": "Apostle",
+     "flags": 3,
+     "num": 165,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003701_165.png"
+    },
+    {
+     "id": "003702",
+     "costume": "Onsen Swordfighter",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/t3nm2w.webp"
+    },
+    {
+     "id": "003703",
+     "costume": "Young Lady",
+     "flags": 3,
+     "num": 166,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003703_166.png"
+    },
+    {
+     "id": "003793",
+     "costume": "Tender Dream",
+     "flags": 3,
+     "num": 223,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char003793-223.webp"
+    }
+   ]
+  },
+  {
+   "name": "Liberta",
+   "entries": [
+    {
+     "id": "003801",
+     "costume": "Dark Saintess",
+     "flags": 3,
+     "num": 164,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003801_164.png"
+    },
+    {
+     "id": "003802",
+     "costume": "Onsen Manager",
+     "flags": 3,
+     "num": 159,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003802_159.png"
+    },
+    {
+     "id": "003803",
+     "costume": "Miracle Rose",
+     "flags": 3,
+     "num": 201,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char003803-201.webp"
+    },
+    {
+     "id": "003892",
+     "costume": "Hedonist",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/zb76y8.webp"
+    },
+    {
+     "id": "illust_dating14",
+     "costume": "Hedonist / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/libertahedonist-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Sonya",
+   "entries": [
+    {
+     "id": "003901",
+     "costume": "Shadowed Dream",
+     "flags": 3,
+     "num": 180,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char003901_180.png"
+    },
+    {
+     "id": "003902",
+     "costume": "Little Pumpkin Girl",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/h88k59.webp"
+    }
+   ]
+  },
+  {
+   "name": "Darian",
+   "entries": [
+    {
+     "id": "004001",
+     "costume": "Prophetic Dream",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/ht36iv.webp"
+    },
+    {
+     "id": "004002",
+     "costume": "Bittersweet Bunny",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/nfes4m.webp"
+    },
+    {
+     "id": "004091",
+     "costume": "Herald of Enlightenment",
+     "flags": 3,
+     "num": 213,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char004091-213.webp"
+    }
+   ]
+  },
+  {
+   "name": "Tyr",
+   "entries": [
+    {
+     "id": "004101",
+     "costume": "Starlight Guardian",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/7y06y9.webp"
+    },
+    {
+     "id": "004102",
+     "costume": "Innocent Bunny",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/eiprk9.webp"
+    },
+    {
+     "id": "004192",
+     "costume": "Clumsy Wuff",
+     "flags": 3,
+     "num": 227,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char004192-227.webp"
+    },
+    {
+     "id": "illust_dating13",
+     "costume": "Innocent Bunny / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/tyrbunny-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Palette",
+   "entries": [
+    {
+     "id": "004201",
+     "costume": "Shattered Dream",
+     "flags": 3,
+     "num": 191,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char004201-191.webp"
+    },
+    {
+     "id": "004202",
+     "costume": "Miracle Violet",
+     "flags": 3,
+     "num": 200,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char004202-200.webp"
+    },
+    {
+     "id": "0042XX",
+     "costume": "Miracle Present",
+     "flags": 0,
+     "num": 235,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char004292_235.webp"
+    },
+    {
+     "id": "illust_dating17",
+     "costume": "Miracle Violet / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-dating17-2.webp"
+    }
+   ]
+  },
+  {
+   "name": "Nekyndalia",
+   "entries": [
+    {
+     "id": "004301",
+     "costume": "Deadeye",
+     "flags": 3,
+     "num": 214,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char004301-214.webp"
+    },
+    {
+     "id": "004302",
+     "costume": "Unraveling Mummy",
+     "flags": 3,
+     "num": 225,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char004302-225.webp"
+    }
+   ]
+  },
+  {
+   "name": "Eris",
+   "entries": [
+    {
+     "id": "020001",
+     "costume": "Esteemed Adventurer",
+     "flags": 3,
+     "num": 124,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020001_124.png"
+    },
+    {
+     "id": "020002",
+     "costume": "Your Very Own Cat",
+     "flags": 3,
+     "num": 127,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020002_127.png"
+    }
+   ]
+  },
+  {
+   "name": "Roxy",
+   "entries": [
+    {
+     "id": "020101",
+     "costume": "Respected Master",
+     "flags": 3,
+     "num": 125,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020101_125.png"
+    },
+    {
+     "id": "020102",
+     "costume": "Emerging Desire",
+     "flags": 3,
+     "num": 126,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020102_126.png"
+    }
+   ]
+  },
+  {
+   "name": "Yomi",
+   "entries": [
+    {
+     "id": "020201",
+     "costume": "Gentle Destroyer",
+     "flags": 3,
+     "num": 140,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020201_140.png"
+    }
+   ]
+  },
+  {
+   "name": "Yozakura",
+   "entries": [
+    {
+     "id": "020301",
+     "costume": "Fist of Conviction",
+     "flags": 3,
+     "num": 141,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020301_141.png"
+    }
+   ]
+  },
+  {
+   "name": "Yumi",
+   "entries": [
+    {
+     "id": "020401",
+     "costume": "Dancing Snowflake",
+     "flags": 3,
+     "num": 142,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020401_142.png"
+    }
+   ]
+  },
+  {
+   "name": "Hikage",
+   "entries": [
+    {
+     "id": "020501",
+     "costume": "Kind Ruthlessness",
+     "flags": 3,
+     "num": 143,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020501_143.png"
+    }
+   ]
+  },
+  {
+   "name": "Goblin Slayer",
+   "entries": [
+    {
+     "id": "020601",
+     "costume": "Orcbolg",
+     "flags": 3,
+     "num": 160,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020601_160.png"
+    }
+   ]
+  },
+  {
+   "name": "Priestess",
+   "entries": [
+    {
+     "id": "020701",
+     "costume": "Earth Mother Believer",
+     "flags": 3,
+     "num": 161,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020701_161.png"
+    }
+   ]
+  },
+  {
+   "name": "High Elf Archer",
+   "entries": [
+    {
+     "id": "020801",
+     "costume": "Daughter of Starwind",
+     "flags": 3,
+     "num": 162,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020801_162.png"
+    }
+   ]
+  },
+  {
+   "name": "Sword Maiden",
+   "entries": [
+    {
+     "id": "020901",
+     "costume": "Supreme God Archbishop",
+     "flags": 3,
+     "num": 163,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char020901_163.png"
+    }
+   ]
+  },
+  {
+   "name": "Ikaruga",
+   "entries": [
+    {
+     "id": "021001",
+     "costume": "Noble Flame",
+     "flags": 3,
+     "num": 198,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char021001-198.webp"
+    }
+   ]
+  },
+  {
+   "name": "Kyouka Uzen",
+   "entries": [
+    {
+     "id": "021101",
+     "costume": "Eternal Chains",
+     "flags": 3,
+     "num": 215,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char021101-215.webp"
+    }
+   ]
+  },
+  {
+   "name": "Tenka Izumo",
+   "entries": [
+    {
+     "id": "021201",
+     "costume": "Ame-no-Mitori",
+     "flags": 3,
+     "num": 216,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char021201-216.webp"
+    },
+    {
+     "id": "021291",
+     "costume": "Special Date",
+     "flags": 3,
+     "num": 218,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char021291-218.webp"
+    }
+   ]
+  },
+  {
+   "name": "Ren Yamashiro",
+   "entries": [
+    {
+     "id": "021301",
+     "costume": "Lord of the Cosmos",
+     "flags": 3,
+     "num": 217,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char021301-217.webp"
+    },
+    {
+     "id": "021391",
+     "costume": "Role Reversal",
+     "flags": 3,
+     "num": 219,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char021391-219.webp"
+    }
+   ]
+  },
+  {
+   "name": "Alec",
+   "entries": [
+    {
+     "id": "060301",
+     "costume": "The Destruction",
+     "flags": 1,
+     "num": 60,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060301_60.png"
+    },
+    {
+     "id": "060302",
+     "costume": "Sword Breaker",
+     "flags": 1,
+     "num": 56,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060302_56.png"
+    }
+   ]
+  },
+  {
+   "name": "Celia",
+   "entries": [
+    {
+     "id": "060401",
+     "costume": "The Curse",
+     "flags": 1,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/nhm1iu.webp"
+    },
+    {
+     "id": "060402",
+     "costume": "Descendant of the Great Witch",
+     "flags": 3,
+     "num": 28,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060402_28.png"
+    },
+    {
+     "id": "060403",
+     "costume": "Masquerade Bunny",
+     "flags": 3,
+     "num": 109,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060403_109.png"
+    }
+   ]
+  },
+  {
+   "name": "Anastasia",
+   "entries": [
+    {
+     "id": "060501",
+     "costume": "Gentle Maid",
+     "flags": 3,
+     "num": 79,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060501_79.png"
+    },
+    {
+     "id": "060502",
+     "costume": "Fire Graffiti",
+     "flags": 3,
+     "num": 46,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060502_46.png"
+    }
+   ]
+  },
+  {
+   "name": "Lecliss",
+   "entries": [
+    {
+     "id": "060601",
+     "costume": "Killer Doll",
+     "flags": 3,
+     "num": 80,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060601_80.png"
+    },
+    {
+     "id": "060602",
+     "costume": "Android Queen",
+     "flags": 3,
+     "num": 47,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060602_47.png"
+    }
+   ]
+  },
+  {
+   "name": "Rafina",
+   "entries": [
+    {
+     "id": "060701",
+     "costume": "Steel Engine",
+     "flags": 3,
+     "num": 81,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060701_81.png"
+    },
+    {
+     "id": "060702",
+     "costume": "Code Name A",
+     "flags": 3,
+     "num": 49,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060702_49.png"
+    },
+    {
+     "id": "060706",
+     "costume": "Game Club",
+     "flags": 3,
+     "num": 118,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060706_118.png"
+    }
+   ]
+  },
+  {
+   "name": "Elise",
+   "entries": [
+    {
+     "id": "060801",
+     "costume": "Lovely Lady",
+     "flags": 3,
+     "num": 82,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060801_82.png"
+    },
+    {
+     "id": "060802",
+     "costume": "Code Name O",
+     "flags": 3,
+     "num": 50,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char060802_50.png"
+    },
+    {
+     "id": "060804",
+     "costume": "Naive Lady",
+     "flags": 3,
+     "num": 207,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char060804-207.webp"
+    },
+    {
+     "id": "illust_dating5",
+     "costume": "Code Name O / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/elise-codename-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Helena",
+   "entries": [
+    {
+     "id": "061001",
+     "costume": "Top Idol",
+     "flags": 3,
+     "num": 83,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char061001_83.png"
+    },
+    {
+     "id": "061002",
+     "costume": "B-Rank Idol",
+     "flags": 3,
+     "num": 26,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char061002_26.png"
+    },
+    {
+     "id": "061003",
+     "costume": "Sunny Inn Hand",
+     "flags": 3,
+     "num": 210,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char061003-210.webp"
+    },
+    {
+     "id": "061092",
+     "costume": "Rising Star",
+     "flags": 3,
+     "num": 203,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char061092-203.webp"
+    }
+   ]
+  },
+  {
+   "name": "Eleaneer",
+   "entries": [
+    {
+     "id": "061101",
+     "costume": "Piercing Magic Bow",
+     "flags": 3,
+     "num": 84,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char061101_84.png"
+    },
+    {
+     "id": "061102",
+     "costume": "B-Rank Idol",
+     "flags": 3,
+     "num": 27,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char061102_27.png"
+    },
+    {
+     "id": "061103",
+     "costume": "Shadow Bunny",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/hkylun.webp"
+    }
+   ]
+  },
+  {
+   "name": "Dalvi",
+   "entries": [
+    {
+     "id": "061302",
+     "costume": "Bright Moon",
+     "flags": 3,
+     "num": 104,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char061302_104.png"
+    },
+    {
+     "id": "061305",
+     "costume": "Summer Vacation",
+     "flags": 3,
+     "num": 128,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char061305_128.png"
+    },
+    {
+     "id": "061306",
+     "costume": "Tricky Lover",
+     "flags": 3,
+     "num": 208,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char061306-208.webp"
+    },
+    {
+     "id": "061392",
+     "costume": "Butterfly Dream",
+     "flags": 3,
+     "num": 220,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char061392-220.webp"
+    },
+    {
+     "id": "illust_dating20",
+     "costume": "Bright Moon / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/dalvi-Bright-Moon-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Zenith",
+   "entries": [
+    {
+     "id": "061402",
+     "costume": "Robin Hood",
+     "flags": 3,
+     "num": 101,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char061402_101.png"
+    },
+    {
+     "id": "061404",
+     "costume": "Poolside Guardian",
+     "flags": 3,
+     "num": 172,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char061404_172.png"
+    },
+    {
+     "id": "061492",
+     "costume": "Stranger Bunny",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/qffxkj.webp"
+    },
+    {
+     "id": "illust_dating12",
+     "costume": "Stranger Bunny / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/zenithbunny-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Andrew",
+   "entries": [
+    {
+     "id": "062001",
+     "costume": "Loyal Butler",
+     "flags": 1,
+     "num": 68,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char062001_68.png"
+    },
+    {
+     "id": "062002",
+     "costume": "Specialist",
+     "flags": 1,
+     "num": 51,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char062002_51.png"
+    }
+   ]
+  },
+  {
+   "name": "Ingrid",
+   "entries": [
+    {
+     "id": "063001",
+     "costume": "Kardis' Bullet",
+     "flags": 1,
+     "num": 62,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char063001_62.png"
+    }
+   ]
+  },
+  {
+   "name": "Cynthia",
+   "entries": [
+    {
+     "id": "063301",
+     "costume": "Warmth within the Severe Cold",
+     "flags": 1,
+     "num": 63,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char063301_63.png"
+    }
+   ]
+  },
+  {
+   "name": "Julie",
+   "entries": [
+    {
+     "id": "063401",
+     "costume": "Healer",
+     "flags": 1,
+     "num": 64,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char063401_64.png"
+    }
+   ]
+  },
+  {
+   "name": "Yuri",
+   "entries": [
+    {
+     "id": "065102",
+     "costume": "Whitebolt",
+     "flags": 3,
+     "num": 105,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char065102_105.png"
+    },
+    {
+     "id": "065103",
+     "costume": "Comeback Idol",
+     "flags": 3,
+     "num": 110,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char065103_110.png"
+    },
+    {
+     "id": "065193",
+     "costume": "Forever Mascot",
+     "flags": 3,
+     "num": 224,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char065193-224.webp"
+    },
+    {
+     "id": "illust_dating21",
+     "costume": "Forever Mascot / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/yuri-mascot-dating-new.webp"
+    }
+   ]
+  },
+  {
+   "name": "Nartas",
+   "entries": [
+    {
+     "id": "065802",
+     "costume": "Anonymous Sage",
+     "flags": 3,
+     "num": 103,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char065802_103.png"
+    }
+   ]
+  },
+  {
+   "name": "Angelica",
+   "entries": [
+    {
+     "id": "066401",
+     "costume": "The Fallen",
+     "flags": 3,
+     "num": 94,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char066401_94.png"
+    },
+    {
+     "id": "066402",
+     "costume": "Pool Party",
+     "flags": 3,
+     "num": 95,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char066402_95.png"
+    },
+    {
+     "id": "066403",
+     "costume": "Neon Savior",
+     "flags": 3,
+     "num": 96,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char066403_96.png"
+    },
+    {
+     "id": "illust_dating10",
+     "costume": "Neon Savior / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/angelicaneon-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Refithea",
+   "entries": [
+    {
+     "id": "066801",
+     "costume": "The Gluttonous",
+     "flags": 3,
+     "num": 120,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char066801_120.png"
+    },
+    {
+     "id": "066802",
+     "costume": "Pure White Blessing",
+     "flags": 3,
+     "num": 121,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char066802_121.png"
+    },
+    {
+     "id": "066803",
+     "costume": "Poolside Fairy",
+     "flags": 3,
+     "num": 173,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char066803_173.png"
+    }
+   ]
+  },
+  {
+   "name": "Glacia",
+   "entries": [
+    {
+     "id": "066902",
+     "costume": "Alice",
+     "flags": 3,
+     "num": 100,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char066902_100.png"
+    },
+    {
+     "id": "066906",
+     "costume": "Disciplinary Committee",
+     "flags": 3,
+     "num": 119,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char066906_119.png"
+    },
+    {
+     "id": "066907",
+     "costume": "Heavenly Guardian Successor",
+     "flags": 3,
+     "num": 209,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char066907-209.webp"
+    }
+   ]
+  },
+  {
+   "name": "Ventana",
+   "entries": [
+    {
+     "id": "067002",
+     "costume": "Snow White",
+     "flags": 3,
+     "num": 99,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067002_99.png"
+    },
+    {
+     "id": "067003",
+     "costume": "Comeback Idol",
+     "flags": 3,
+     "num": 111,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067003_111.png"
+    },
+    {
+     "id": "067004",
+     "costume": "Onsen Practitioner",
+     "flags": 3,
+     "num": 157,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067004_157.png"
+    },
+    {
+     "id": "illust_dating15",
+     "costume": "Onsen Practitioner / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/ventana-onsen-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Granhildr",
+   "entries": [
+    {
+     "id": "067101",
+     "costume": "The Void",
+     "flags": 3,
+     "num": 113,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067101_113.png"
+    },
+    {
+     "id": "067102",
+     "costume": "Comeback Idol",
+     "flags": 3,
+     "num": 112,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067102_112.png"
+    },
+    {
+     "id": "067103",
+     "costume": "Boo Ghost",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/9wp0is.webp"
+    },
+    {
+     "id": "067104",
+     "costume": "Combat Medic",
+     "flags": 3,
+     "num": 206,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char067104-206.webp"
+    },
+    {
+     "id": "illust_dating19",
+     "costume": "Combat Medic / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/granhildr-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Venaka",
+   "entries": [
+    {
+     "id": "067201",
+     "costume": "DJ",
+     "flags": 3,
+     "num": 129,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067201_129.png"
+    },
+    {
+     "id": "067202",
+     "costume": "Wind Dancer",
+     "flags": 3,
+     "num": 147,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067202_147.png"
+    },
+    {
+     "id": "067203",
+     "costume": "Cheers to Victory",
+     "flags": 3,
+     "num": 230,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char067203_230.webp"
+    }
+   ]
+  },
+  {
+   "name": "Levia",
+   "entries": [
+    {
+     "id": "067301",
+     "costume": "Track and Field Captain",
+     "flags": 3,
+     "num": 132,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067301_132.png"
+    },
+    {
+     "id": "067302",
+     "costume": "Night of Jealousy",
+     "flags": 3,
+     "num": 139,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067302_139.png"
+    },
+    {
+     "id": "067303",
+     "costume": "OverHeat",
+     "flags": 3,
+     "num": 154,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067303_154.png"
+    }
+   ]
+  },
+  {
+   "name": "Michaela",
+   "entries": [
+    {
+     "id": "067401",
+     "costume": "Beachside Justice",
+     "flags": 3,
+     "num": 137,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067401_137.png"
+    },
+    {
+     "id": "067402",
+     "costume": "Queen of Signatures",
+     "flags": 3,
+     "num": 151,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067402_151.png"
+    },
+    {
+     "id": "067403",
+     "costume": "Acting Archbishop",
+     "flags": 3,
+     "num": 168,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067403_168.png"
+    },
+    {
+     "id": "067491",
+     "costume": "True Liberation",
+     "flags": 3,
+     "num": 211,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char067491-211.webp"
+    }
+   ]
+  },
+  {
+   "name": "Luvencia",
+   "entries": [
+    {
+     "id": "067502",
+     "costume": "Deal Snatcher",
+     "flags": 3,
+     "num": 148,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067502_148.png"
+    },
+    {
+     "id": "067503",
+     "costume": "Wild Dog",
+     "flags": 3,
+     "num": 155,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067503_155.png"
+    },
+    {
+     "id": "067504",
+     "costume": "Ocean Vanguard",
+     "flags": 3,
+     "num": 205,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char067504-205.webp"
+    },
+    {
+     "id": "067592",
+     "costume": "Override Santa",
+     "flags": 3,
+     "num": 233,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char067592_233.webp"
+    },
+    {
+     "id": "illust_dating23_1",
+     "costume": "Override Santa / DATING 1",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/luvencia-santa-dating.webp"
+    },
+    {
+     "id": "illust_dating23_2",
+     "costume": "Override Santa / DATING 2",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/luvencia-santa-dating-part1.webp"
+    }
+   ]
+  },
+  {
+   "name": "Wilhelmina",
+   "entries": [
+    {
+     "id": "067601",
+     "costume": "Iron Monarch",
+     "flags": 3,
+     "num": 167,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067601_167.png"
+    },
+    {
+     "id": "067603",
+     "costume": "Water Park Queen",
+     "flags": 3,
+     "num": 171,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char067603_171.png"
+    },
+    {
+     "id": "067604",
+     "costume": "Frozen Queen",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/st416o.webp"
+    },
+    {
+     "id": "illust_dating6",
+     "costume": "Water Park Queen / DATING",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/wilhelmina-pool-dating.webp"
+    }
+   ]
+  },
+  {
+   "name": "Granadair",
+   "entries": [
+    {
+     "id": "067701",
+     "costume": "Shrine Maiden of Purification",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/gr9vbu.webp"
+    },
+    {
+     "id": "067702",
+     "costume": "Queen of Gluttis",
+     "flags": 3,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/sgm7ua.webp"
+    }
+   ]
+  },
+  {
+   "name": "Mamonir",
+   "entries": [
+    {
+     "id": "067801",
+     "costume": "Night of Death",
+     "flags": 3,
+     "num": 192,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char067801-192.webp"
+    },
+    {
+     "id": "067803",
+     "costume": "Miracle Marine",
+     "flags": 3,
+     "num": 199,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char067803-199.webp"
+    },
+    {
+     "id": "067804",
+     "costume": "Miracle Santa",
+     "flags": 3,
+     "num": 232,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char067804_232.webp"
+    }
+   ]
+  },
+  {
+   "name": "Aquila",
+   "entries": [
+    {
+     "id": "067901",
+     "costume": "Savage Warrior",
+     "flags": 3,
+     "num": 222,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char067901-222.webp"
+    },
+    {
+     "id": "067902",
+     "costume": "Sealed Desires",
+     "flags": 3,
+     "num": 226,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char067902-226.webp"
+    },
+    {
+     "id": "illust_dating22_1",
+     "costume": "Sealed Desires / DATING 1",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/aquila-sealed-date.webp"
+    },
+    {
+     "id": "illust_dating22_2",
+     "costume": "Sealed Desires / DATING 2",
+     "flags": 2,
+     "num": 0,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/aquila-sealed-dating-part2.webp"
+    }
+   ]
+  },
+  {
+   "name": "Valze",
+   "entries": [
+    {
+     "id": "068001",
+     "costume": "Night of Betrayal",
+     "flags": 3,
+     "num": 228,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char068001_228.webp"
+    },
+    {
+     "id": "068002",
+     "costume": "Dominant Santa",
+     "flags": 1,
+     "num": 236,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char068002_236.webp"
+    }
+   ]
+  },
+  {
+   "name": "Gynt",
+   "entries": [
+    {
+     "id": "100101",
+     "costume": "Lupo Hunter",
+     "flags": 1,
+     "num": 4,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char100101_4.png"
+    }
+   ]
+  },
+  {
+   "name": "Fred",
+   "entries": [
+    {
+     "id": "100201",
+     "costume": "Lugo Defense Force",
+     "flags": 1,
+     "num": 5,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char100201_5.png"
+    }
+   ]
+  },
+  {
+   "name": "Lisianne",
+   "entries": [
+    {
+     "id": "100301",
+     "costume": "Wandering Priest",
+     "flags": 1,
+     "num": 6,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char100301_6.png"
+    }
+   ]
+  },
+  {
+   "name": "Remnunt",
+   "entries": [
+    {
+     "id": "100401",
+     "costume": "Combat Doctor",
+     "flags": 1,
+     "num": 8,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char100401_8.png"
+    }
+   ]
+  },
+  {
+   "name": "Wiggle",
+   "entries": [
+    {
+     "id": "100501",
+     "costume": "Bomb Fanatic",
+     "flags": 3,
+     "num": 9,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char100501_9.png"
+    },
+    {
+     "id": "100502",
+     "costume": "Bomb in the Hoodie",
+     "flags": 1,
+     "num": 45,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char100502_45.png"
+    }
+   ]
+  },
+  {
+   "name": "Lucrezia",
+   "entries": [
+    {
+     "id": "100601",
+     "costume": "Seductive Wings",
+     "flags": 1,
+     "num": 11,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char100601_11.png"
+    }
+   ]
+  },
+  {
+   "name": "Bernie",
+   "entries": [
+    {
+     "id": "100801",
+     "costume": "Righteous Raider Girl",
+     "flags": 1,
+     "num": 12,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char100801_12.png"
+    }
+   ]
+  },
+  {
+   "name": "Seir",
+   "entries": [
+    {
+     "id": "101101",
+     "costume": "Demon's Daughter",
+     "flags": 3,
+     "num": 67,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101101_67.png"
+    },
+    {
+     "id": "101102",
+     "costume": "B-Rank Idol",
+     "flags": 3,
+     "num": 25,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101102_25.png"
+    },
+    {
+     "id": "101103",
+     "costume": "New Hire",
+     "flags": 3,
+     "num": 150,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101103_150.png"
+    }
+   ]
+  },
+  {
+   "name": "Jayden",
+   "entries": [
+    {
+     "id": "101201",
+     "costume": "Beautiful Girl Devotee",
+     "flags": 1,
+     "num": 75,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101201_75.png"
+    },
+    {
+     "id": "101202",
+     "costume": "Manga Research Club",
+     "flags": 1,
+     "num": 18,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101202_18.png"
+    }
+   ]
+  },
+  {
+   "name": "Emma",
+   "entries": [
+    {
+     "id": "101301",
+     "costume": "Haggard Delinquent",
+     "flags": 1,
+     "num": 61,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101301_61.png"
+    },
+    {
+     "id": "101302",
+     "costume": "School Queen",
+     "flags": 1,
+     "num": 19,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101302_19.png"
+    }
+   ]
+  },
+  {
+   "name": "Samay",
+   "entries": [
+    {
+     "id": "101401",
+     "costume": "Kind Liberator",
+     "flags": 1,
+     "num": 66,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101401_66.png"
+    },
+    {
+     "id": "101402",
+     "costume": "Kind Student",
+     "flags": 1,
+     "num": 16,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101402_16.png"
+    }
+   ]
+  },
+  {
+   "name": "Kry",
+   "entries": [
+    {
+     "id": "101501",
+     "costume": "Liberated Marauder",
+     "flags": 1,
+     "num": 65,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101501_65.png"
+    },
+    {
+     "id": "101502",
+     "costume": "Violent Student",
+     "flags": 1,
+     "num": 17,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char101502_17.png"
+    }
+   ]
+  },
+  {
+   "name": "Carlson",
+   "entries": [
+    {
+     "id": "103201",
+     "costume": "The Mercenary Knight",
+     "flags": 3,
+     "num": 31,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char103201_31.png"
+    }
+   ]
+  },
+  {
+   "name": "Lydia",
+   "entries": [
+    {
+     "id": "103301",
+     "costume": "Apprentice Spearman",
+     "flags": 3,
+     "num": 32,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char103301_32.png"
+    }
+   ]
+  },
+  {
+   "name": "Rigenette",
+   "entries": [
+    {
+     "id": "103401",
+     "costume": "Little Hunter",
+     "flags": 3,
+     "num": 33,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char103401_33.png"
+    }
+   ]
+  },
+  {
+   "name": "Beatrice",
+   "entries": [
+    {
+     "id": "103501",
+     "costume": "Mighty Warrior of the Tribe",
+     "flags": 3,
+     "num": 34,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char103501_34.png"
+    }
+   ]
+  },
+  {
+   "name": "Maria",
+   "entries": [
+    {
+     "id": "103601",
+     "costume": "Archmage",
+     "flags": 1,
+     "num": 35,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char103601_35.png"
+    }
+   ]
+  },
+  {
+   "name": "Arines",
+   "entries": [
+    {
+     "id": "103701",
+     "costume": "Priest of Vitality",
+     "flags": 1,
+     "num": 36,
+     "url": "https://raw.githubusercontent.com/myssal/Brown-Dust-2-Asset/refs/heads/master/ui/illust/illust_inven_char/illust_inven_char103701_36.png"
+    }
+   ]
+  }
+ ]
+}
