@@ -3,7 +3,11 @@ package com.example.bd2modmanager.data.repository
 import android.content.Context
 import com.chaquo.python.Python
 import com.example.bd2modmanager.data.model.CharacterInfo
+import com.example.bd2modmanager.data.model.CostumeEntry
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import java.io.File
@@ -12,14 +16,44 @@ class CharacterRepository(private val context: Context) {
 
     companion object {
         private const val CHARACTERS_JSON_FILENAME = "characters.json"
+        private val CHAR_FILE_ID_RE = Regex("char\\d{6}")
     }
 
     @Volatile
     private var characterLut: Map<String, List<CharacterInfo>> = emptyMap()
 
+    private val _costumes = MutableStateFlow<List<CostumeEntry>>(emptyList())
+
+    /** All playable-character costumes, sorted by character name. Updates when characters.json is (re)loaded. */
+    val costumes: StateFlow<List<CostumeEntry>> = _costumes.asStateFlow()
+
+    @Volatile
+    private var fileIdByCostume: Map<String, String> = emptyMap()
+
+    private fun costumeKey(character: String, costume: String) = character + "\u0000" + costume
+
+    private fun applyLut(lut: Map<String, List<CharacterInfo>>) {
+        characterLut = lut
+        val entries = lut.entries
+            .filter { CHAR_FILE_ID_RE.matches(it.key) }
+            .sortedBy { it.key }
+            .mapNotNull { (fileId, infos) ->
+                val info = infos.firstOrNull() ?: return@mapNotNull null
+                CostumeEntry(fileId, info.character, info.costume)
+            }
+            .distinctBy { it.character to it.costume }
+            .sortedWith(compareBy({ it.character.lowercase() }, { it.fileId }))
+        fileIdByCostume = entries.associate { costumeKey(it.character, it.costume) to it.fileId }
+        _costumes.value = entries
+    }
+
+    /** File id (for example "char000101") of a costume, or null for non-character entries. */
+    fun fileIdFor(character: String, costume: String): String? =
+        fileIdByCostume[costumeKey(character, costume)]
+
     suspend fun loadLocalCharacterData() {
         if (characterLut.isEmpty()) {
-            characterLut = parseCharacterJson()
+            applyLut(parseCharacterJson())
         }
     }
 
@@ -72,7 +106,7 @@ class CharacterRepository(private val context: Context) {
                 println("Failed to execute scraper python script, will use local version. Error: ${e.message}")
                 status = "FAILED"
             }
-            characterLut = parseCharacterJson()
+            applyLut(parseCharacterJson())
             status
         }
     }

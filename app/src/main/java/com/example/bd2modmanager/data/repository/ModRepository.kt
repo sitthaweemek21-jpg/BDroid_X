@@ -47,8 +47,9 @@ class ModRepository(
         val modDetails: ModDetails
     )
 
-    suspend fun scanMods(dirUri: Uri): List<ModInfo> {
+    suspend fun scanMods(dirUri: Uri, onProgress: (Float) -> Unit = {}): List<ModInfo> {
         return withContext(Dispatchers.IO) {
+            onProgress(0f)
             val existingCache = loadModCache()
             val existingFileListCache = loadFileListCache()
             val newCache = mutableMapOf<String, ModCacheInfo>()
@@ -73,7 +74,10 @@ class ModRepository(
                 val mimeCol = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_MIME_TYPE)
                 val modifiedCol = cursor.getColumnIndexOrThrow(DocumentsContract.Document.COLUMN_LAST_MODIFIED)
 
+                val total = cursor.count.coerceAtLeast(1)
                 while (cursor.moveToNext()) {
+                    // reading the folder (reusing the cache, reading new mods) is the first 80%
+                    onProgress(0.8f * (cursor.position + 1) / total)
                     val documentId = cursor.getString(idCol) ?: continue
                     val displayName = cursor.getString(nameCol) ?: continue
                     val mimeType = cursor.getString(mimeCol) ?: ""
@@ -145,6 +149,7 @@ class ModRepository(
                 }
             }
 
+            onProgress(0.85f)
             if (candidates.isNotEmpty()) {
                 if (!Python.isStarted()) {
                     Python.start(com.chaquo.python.android.AndroidPlatform(context))
@@ -257,8 +262,10 @@ class ModRepository(
                 }
             }
 
+            onProgress(0.95f)
             saveModCache(newCache)
             saveFileListCache(newFileListCache)
+            onProgress(1f)
             tempModsList.sortedBy { it.name }
         }
     }
@@ -281,6 +288,18 @@ class ModRepository(
         } catch (e: Exception) {
             e.printStackTrace()
             emptyMap()
+        }
+    }
+
+    /** Game file id (e.g. "char000101", "illust_dating7") of each scanned mod, keyed by mod uri string. */
+    suspend fun fileIdsByUri(): Map<String, String> = withContext(Dispatchers.IO) {
+        loadFileListCache().mapNotNull { (uri, entry) -> entry.fileId?.let { uri to it.lowercase() } }.toMap()
+    }
+
+    /** "cutscene" or "idle" of each scanned mod, from its file names (same rule the resolver uses), keyed by mod uri string. */
+    suspend fun fileKindsByUri(): Map<String, String> = withContext(Dispatchers.IO) {
+        loadFileListCache().mapValues { (_, entry) ->
+            if (entry.fileNames.any { it.contains("cutscene", ignoreCase = true) }) "cutscene" else "idle"
         }
     }
 
