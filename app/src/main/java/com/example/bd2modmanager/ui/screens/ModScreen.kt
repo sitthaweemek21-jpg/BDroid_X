@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,6 +20,7 @@ import androidx.compose.material3.*
 import androidx.compose.material3.pulltorefresh.PullToRefreshContainer
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,6 +28,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -33,6 +37,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.bd2modmanager.data.model.ModInfo
 import com.example.bd2modmanager.data.model.ResolutionState
+import com.example.bd2modmanager.ui.theme.FilterRowTokens
+import com.example.bd2modmanager.ui.theme.ModCardTokens
+import com.example.bd2modmanager.ui.theme.Tokens
 import com.example.bd2modmanager.ui.viewmodel.MainViewModel
 import com.valentinilk.shimmer.shimmer
 
@@ -58,10 +65,13 @@ fun ModScreen(
     val selectedMods by viewModel.selectedMods.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()
     val isUpdatingCharacters by viewModel.isUpdatingCharacters.collectAsState()
+    val scanProgress by viewModel.scanProgress.collectAsState()
     val showShimmer by viewModel.showShimmer.collectAsState()
     val context = LocalContext.current
     val isSearchActive by viewModel.isSearchActive.collectAsState()
     val searchQuery by viewModel.searchQuery.collectAsState()
+    val costumes by viewModel.costumes.collectAsState()
+    var catalogMode by rememberSaveable { mutableStateOf(false) }
 
 
     val pullToRefreshState = rememberPullToRefreshState()
@@ -290,7 +300,53 @@ fun ModScreen(
                             }
                         }
 
-                        if (showShimmer) {
+                        // scan progress bar at the very top, shown every time the folder is (re)loaded
+                        if (isLoading) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                LinearProgressIndicator(
+                                    progress = { scanProgress },
+                                    modifier = Modifier.weight(1f)
+                                )
+                                Text(
+                                    text = "${(scanProgress * 100).toInt()}%",
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = FilterRowTokens.paddingH, vertical = FilterRowTokens.paddingV),
+                            horizontalArrangement = Arrangement.spacedBy(FilterRowTokens.gap)
+                        ) {
+                            FilterChip(
+                                selected = !catalogMode,
+                                onClick = { catalogMode = false },
+                                label = { Text("List") },
+                                shape = FilterRowTokens.shape
+                            )
+                            FilterChip(
+                                selected = catalogMode,
+                                onClick = { catalogMode = true },
+                                label = { Text("Catalog") },
+                                shape = FilterRowTokens.shape
+                            )
+                        }
+
+                        if (catalogMode) {
+                            CharacterCatalogScreen(
+                                viewModel = viewModel,
+                                mods = allModsList,
+                                selectedMods = selectedMods,
+                                query = searchQuery,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        } else if (showShimmer) {
                             ShimmerLoadingScreen()
                         } else if (modsList.isEmpty()) {
                             if (searchQuery.isNotEmpty()) {
@@ -393,7 +449,8 @@ fun ModScreen(
                                             modInfo = modInfo,
                                             isSelected = modInfo.uri in selectedMods,
                                             onToggleSelection = { viewModel.toggleModSelection(modInfo.uri) },
-                                            onLongPress = { viewModel.prepareAndShowPreview(context, modInfo) }
+                                            onLongPress = { viewModel.prepareAndShowPreview(context, modInfo) },
+                                            portraitUrl = viewModel.portraitUrlForMod(modInfo)
                                         )
                                     }
                                 }
@@ -484,15 +541,34 @@ fun EmptyModsScreen() {
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun ModCard(modInfo: ModInfo, isSelected: Boolean, onToggleSelection: () -> Unit, onLongPress: () -> Unit) {
+fun ModCard(
+    modInfo: ModInfo,
+    isSelected: Boolean,
+    onToggleSelection: () -> Unit,
+    onLongPress: () -> Unit,
+    portraitUrl: String? = null
+) {
     val isSelectable = modInfo.resolutionState == ResolutionState.KNOWN
-    val elevation by animateDpAsState(if (isSelected) 4.dp else 1.dp, label = "elevation")
+    val elevation by animateDpAsState(if (isSelected) ModCardTokens.elevationSelected else ModCardTokens.elevationRest, label = "elevation")
     ElevatedCard(
+        shape = ModCardTokens.shape,
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = if (isSelected) MaterialTheme.colorScheme.secondaryContainer
+            else MaterialTheme.colorScheme.surfaceContainerLow
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation),
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 2.dp)
-            .clip(CardDefaults.shape)
+            .padding(horizontal = ModCardTokens.outerPaddingH, vertical = ModCardTokens.outerPaddingV)
+            .clip(ModCardTokens.shape)
+            .then(
+                if (isSelected) Modifier.border(
+                    ModCardTokens.selectedBorder,
+                    MaterialTheme.colorScheme.primary,
+                    ModCardTokens.shape
+                ) else Modifier
+            )
+            .semantics(mergeDescendants = true) { selected = isSelected }
             .pointerInput(modInfo.uri, isSelectable) {
                 detectTapGestures(
                     onTap = { if (isSelectable) onToggleSelection() },
@@ -501,23 +577,29 @@ fun ModCard(modInfo: ModInfo, isSelected: Boolean, onToggleSelection: () -> Unit
             }
     ) {
         Row(
-            modifier = Modifier.padding(start = 4.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
+            modifier = Modifier.padding(start = 4.dp, end = ModCardTokens.innerPaddingEnd, top = 6.dp, bottom = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Checkbox(checked = isSelected, onCheckedChange = { if (isSelectable) onToggleSelection() }, enabled = isSelectable)
             Spacer(Modifier.width(4.dp))
+            if (portraitUrl != null) {
+                PortraitThumb(url = portraitUrl, description = modInfo.costume, modifier = Modifier.size(ModCardTokens.thumbSize).clip(ModCardTokens.thumbShape))
+                Spacer(Modifier.width(12.dp))
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = modInfo.name,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.SemiBold,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = "${modInfo.character} - ${modInfo.costume}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
             Spacer(Modifier.width(8.dp))
@@ -526,23 +608,32 @@ fun ModCard(modInfo: ModInfo, isSelected: Boolean, onToggleSelection: () -> Unit
                 "cutscene" -> Icons.Default.Movie
                 else -> Icons.Default.Category
             }
-            AssistChip(
-                onClick = {},
-                label = {
-                    Text(
-                        text = modInfo.type.uppercase(),
-                        style = MaterialTheme.typography.labelSmall
-                    )
-                },
-                leadingIcon = {
+            Surface(
+                shape = Tokens.shapePill,
+                color = MaterialTheme.colorScheme.surfaceVariant,
+                contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+            ) {
+                Row(
+                    modifier = Modifier.padding(
+                        horizontal = ModCardTokens.typeBadgePaddingH,
+                        vertical = ModCardTokens.typeBadgePaddingV
+                    ),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Icon(
                         imageVector = typeIcon,
-                        contentDescription = modInfo.type,
-                        modifier = Modifier.size(14.dp)
+                        contentDescription = null,
+                        modifier = Modifier.size(ModCardTokens.typeBadgeIcon)
                     )
-                },
-                modifier = Modifier.heightIn(max = 24.dp)
-            )
+                    Spacer(Modifier.width(Tokens.spaceXs))
+                    Text(
+                        text = modInfo.type.uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1,
+                        softWrap = false
+                    )
+                }
+            }
         }
     }
 }
