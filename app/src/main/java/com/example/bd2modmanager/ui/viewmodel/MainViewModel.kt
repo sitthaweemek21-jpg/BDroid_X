@@ -18,6 +18,7 @@ import com.example.bd2modmanager.SpinePreviewActivity
 import com.example.bd2modmanager.data.model.*
 import com.example.bd2modmanager.data.repository.CharacterRepository
 import com.example.bd2modmanager.data.repository.ModRepository
+import com.example.bd2modmanager.data.repository.PortraitCatalog
 import com.example.bd2modmanager.service.ModdingService
 import com.example.bd2modmanager.service.ShizukuManager
 import com.example.bd2modmanager.utils.ModEntryUtils
@@ -49,6 +50,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
     }
 
     private lateinit var characterRepository: CharacterRepository
+    private lateinit var portraitCatalog: PortraitCatalog
     private lateinit var modRepository: ModRepository
 
     val modSourceDirectoryUri: StateFlow<Uri?> = savedStateHandle.getStateFlow("mod_source_dir_uri", null)
@@ -58,6 +60,10 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
+
+    private val _scanProgress = MutableStateFlow(0f)
+    /** 0f..1f progress of the current mod-folder scan (only meaningful while isLoading). */
+    val scanProgress: StateFlow<Float> = _scanProgress.asStateFlow()
 
     private val _isUpdatingCharacters = MutableStateFlow(false)
     val isUpdatingCharacters: StateFlow<Boolean> = _isUpdatingCharacters.asStateFlow()
@@ -131,6 +137,9 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
     private var appContext: Context? = null
 
+    private val _costumes = MutableStateFlow<List<CostumeEntry>>(emptyList())
+    val costumes: StateFlow<List<CostumeEntry>> = _costumes.asStateFlow()
+
     private var initialized = false
     private var scanJob: Job? = null
     private var pendingScanUri: Uri? = null
@@ -146,6 +155,10 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
         characterRepository = CharacterRepository(context)
         modRepository = ModRepository(context, characterRepository)
+        portraitCatalog = PortraitCatalog(context)
+        viewModelScope.launch {
+            characterRepository.costumes.collect { _costumes.value = it }
+        }
 
         viewModelScope.launch {
             val hasLocalData = characterRepository.hasLocalCharactersJson() &&
@@ -245,6 +258,30 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
     fun onSearchQueryChanged(query: String) {
         _searchQuery.value = query
+    }
+
+    fun portraitUrlForFileId(fileId: String?): String? =
+        if (::portraitCatalog.isInitialized) portraitCatalog.urlFor(fileId) else null
+
+    fun portraitUrlForMod(mod: ModInfo): String? {
+        if (!::characterRepository.isInitialized) return null
+        return portraitUrlForFileId(characterRepository.fileIdFor(mod.character, mod.costume))
+    }
+
+    /** Mod uri string -> game file id, read from the scan cache (used to match mods to catalog entries). */
+    suspend fun modFileIds(): Map<String, String> =
+        if (::modRepository.isInitialized) modRepository.fileIdsByUri() else emptyMap()
+
+    /** Mod uri string -> "idle" / "cutscene", worked out from the mod's file names. */
+    suspend fun modFileKinds(): Map<String, String> =
+        if (::modRepository.isInitialized) modRepository.fileKindsByUri() else emptyMap()
+
+    /** Selects all given mods, or deselects them if they are all already selected. */
+    fun toggleModsSelection(mods: List<ModInfo>) {
+        val uris = mods.filter { it.resolutionState == ResolutionState.KNOWN }.map { it.uri }.toSet()
+        if (uris.isEmpty()) return
+        val current = _selectedMods.value
+        _selectedMods.value = if (current.containsAll(uris)) current - uris else current + uris
     }
 
     fun toggleModSelection(modUri: Uri) {
@@ -802,12 +839,13 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 pendingScanUri = null
 
                 withContext(Dispatchers.Main) {
+                    _scanProgress.value = 0f
                     _isLoading.value = true
                 }
 
                 isUpdatingCharacters.first { !it } // Wait for character data to be ready
                 try {
-                    val mods = modRepository.scanMods(currentUri)
+                    val mods = modRepository.scanMods(currentUri) { p -> _scanProgress.value = p }
                     withContext(Dispatchers.Main) {
                         _modsList.value = mods
                         _selectedMods.value = emptySet()
