@@ -1,5 +1,7 @@
 package com.example.bd2modmanager.ui.screens
 
+import com.example.bd2modmanager.i18n.tr
+import com.example.bd2modmanager.i18n.trf
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateDpAsState
@@ -66,6 +68,7 @@ fun ModScreen(
     val isLoading by viewModel.isLoading.collectAsState()
     val isUpdatingCharacters by viewModel.isUpdatingCharacters.collectAsState()
     val scanProgress by viewModel.scanProgress.collectAsState()
+    val scanPhase by viewModel.scanPhase.collectAsState()
     val showShimmer by viewModel.showShimmer.collectAsState()
     val context = LocalContext.current
     val isSearchActive by viewModel.isSearchActive.collectAsState()
@@ -99,7 +102,7 @@ fun ModScreen(
                             onClick = { qualityExpanded = true },
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                            icon = { Icon(Icons.Default.HighQuality, contentDescription = "Quality") },
+                            icon = { Icon(Icons.Default.HighQuality, contentDescription = tr("Quality")) },
                             text = { Text(selectedQuality) }
                         )
                         DropdownMenu(
@@ -125,22 +128,22 @@ fun ModScreen(
                 AnimatedVisibility(visible = canMergeSelected) {
                     ExtendedFloatingActionButton(
                         onClick = onMergeRequest,
-                        icon = { Icon(Icons.Default.Merge, contentDescription = "Merge") },
-                        text = { Text("Merge Spine") }
+                        icon = { Icon(Icons.Default.Merge, contentDescription = tr("Merge")) },
+                        text = { Text(tr("Merge Spine")) }
                     )
                 }
                 AnimatedVisibility(visible = modSourceDirectoryUri != null && selectedMods.isEmpty()) {
                     FloatingActionButton(
                         onClick = onUnpackRequest,
                     ) {
-                        Icon(Icons.Default.Unarchive, contentDescription = "Unpack Bundle")
+                        Icon(Icons.Default.Unarchive, contentDescription = tr("Unpack Bundle"))
                     }
                 }
                 AnimatedVisibility(visible = selectedMods.isNotEmpty()) {
                     ExtendedFloatingActionButton(
                         onClick = { viewModel.initiateBatchRepack(context) },
-                        icon = { Icon(Icons.Default.Done, contentDescription = "Repack") },
-                        text = { Text("Repack Selected") }
+                        icon = { Icon(Icons.Default.Done, contentDescription = tr("Repack")) },
+                        text = { Text(tr("Repack Selected")) }
                     )
                 }
             }
@@ -239,7 +242,7 @@ fun ModScreen(
                                                 modifier = Modifier.weight(1f)
                                             ) {
                                                 Text(
-                                                    "Use ASTC Compression",
+                                                    tr("Use ASTC Compression"),
                                                     style = MaterialTheme.typography.bodyMedium,
                                                     maxLines = 1,
                                                     textAlign = TextAlign.Center
@@ -279,7 +282,7 @@ fun ModScreen(
                                                     decorationBox = { innerTextField ->
                                                         if (searchQuery.isEmpty()) {
                                                             Text(
-                                                                "Search by name...",
+                                                                tr("Search by name..."),
                                                                 style = MaterialTheme.typography.bodyMedium,
                                                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                                                             )
@@ -291,7 +294,7 @@ fun ModScreen(
                                             IconButton(onClick = { viewModel.setSearchActive(!isSearchActive) }) {
                                                 Icon(
                                                     imageVector = if (isSearchActive) Icons.Default.Close else Icons.Default.Search,
-                                                    contentDescription = "Toggle Search"
+                                                    contentDescription = tr("Toggle Search")
                                                 )
                                             }
                                         }
@@ -316,6 +319,46 @@ fun ModScreen(
                                     style = MaterialTheme.typography.labelSmall
                                 )
                             }
+
+                            // what the scan is doing now, plus a hint when one step takes a long time
+                            var slow by remember { mutableStateOf(false) }
+                            LaunchedEffect(scanProgress, scanPhase) {
+                                slow = false
+                                kotlinx.coroutines.delay(6000)
+                                slow = true
+                            }
+                            val status = when {
+                                scanPhase.isNotBlank() -> scanPhase
+                                scanProgress < 0.8f -> tr("Reading mod folder...")
+                                else -> tr("Matching mods...")
+                            }
+                            Text(
+                                text = status,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                            )
+                            if (slow) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.Info,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Text(
+                                        text = tr("This step is slow. The first load can take a while (resolver start and catalog download). Keep the app open."),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+                                }
+                            }
                         }
 
                         Row(
@@ -327,13 +370,13 @@ fun ModScreen(
                             FilterChip(
                                 selected = !catalogMode,
                                 onClick = { catalogMode = false },
-                                label = { Text("List") },
+                                label = { Text(tr("List")) },
                                 shape = FilterRowTokens.shape
                             )
                             FilterChip(
                                 selected = catalogMode,
                                 onClick = { catalogMode = true },
-                                label = { Text("Catalog") },
+                                label = { Text(tr("Catalog")) },
                                 shape = FilterRowTokens.shape
                             )
                         }
@@ -374,7 +417,7 @@ fun ModScreen(
                                                 when (hash) {
                                                     "Unknown" -> {
                                                         Text(
-                                                            text = "Unknown",
+                                                            text = tr("Unknown"),
                                                             style = MaterialTheme.typography.titleMedium,
                                                             fontWeight = FontWeight.Bold,
                                                             color = MaterialTheme.colorScheme.primary,
@@ -383,7 +426,7 @@ fun ModScreen(
                                                     }
                                                     "Invalid" -> {
                                                         Text(
-                                                            text = "Invalid",
+                                                            text = tr("Invalid"),
                                                             style = MaterialTheme.typography.titleMedium,
                                                             fontWeight = FontWeight.Bold,
                                                             color = MaterialTheme.colorScheme.primary,
@@ -396,7 +439,7 @@ fun ModScreen(
                                                             verticalAlignment = Alignment.CenterVertically
                                                         ) {
                                                             Text(
-                                                                text = "Target: ",
+                                                                text = tr("Target: "),
                                                                 style = MaterialTheme.typography.titleMedium,
                                                                 fontWeight = FontWeight.Bold,
                                                                 color = MaterialTheme.colorScheme.primary
@@ -418,7 +461,7 @@ fun ModScreen(
                                                     IconButton(onClick = { onUninstallRequest(hash) }) {
                                                         Icon(
                                                             Icons.Default.Delete,
-                                                            contentDescription = "Uninstall",
+                                                            contentDescription = tr("Uninstall"),
                                                             tint = MaterialTheme.colorScheme.primary
                                                         )
                                                     }
@@ -478,10 +521,10 @@ fun NoSearchResultsScreen(query: String) {
     ) {
         Icon(Icons.Default.SearchOff, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.secondary)
         Spacer(modifier = Modifier.height(24.dp))
-        Text("No Results", style = MaterialTheme.typography.headlineSmall)
+        Text(tr("No Results"), style = MaterialTheme.typography.headlineSmall)
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            "No mods found starting with \"$query\".",
+            trf("No mods found starting with \"{query}\".", "query" to query),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -500,10 +543,10 @@ fun WelcomeScreen(onSelectFolder: () -> Unit) {
     ) {
         Icon(Icons.Default.Folder, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.primary)
         Spacer(modifier = Modifier.height(24.dp))
-        Text("Welcome!", style = MaterialTheme.typography.headlineMedium)
+        Text(tr("Welcome!"), style = MaterialTheme.typography.headlineMedium)
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            "To get started, please select the folder where you store your Brown Dust 2 mods.",
+            tr("To get started, please select the folder where you store your Brown Dust 2 mods."),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -512,7 +555,7 @@ fun WelcomeScreen(onSelectFolder: () -> Unit) {
         Button(onClick = onSelectFolder) {
             Icon(Icons.Default.FolderOpen, contentDescription = null, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
-            Text("Select Mod Source Folder")
+            Text(tr("Select Mod Source Folder"))
         }
     }
 }
@@ -528,10 +571,10 @@ fun EmptyModsScreen() {
     ) {
         Icon(Icons.Default.Search, contentDescription = null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.secondary)
         Spacer(modifier = Modifier.height(24.dp))
-        Text("No Mods Found", style = MaterialTheme.typography.headlineSmall)
+        Text(tr("No Mods Found"), style = MaterialTheme.typography.headlineSmall)
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            "We couldn't find any valid mods in the selected folder. Make sure your mods are in .zip format or unzipped folders.",
+            tr("We couldn't find any valid mods in the selected folder. Make sure your mods are in .zip format or unzipped folders."),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -595,7 +638,7 @@ fun ModCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${modInfo.character} - ${modInfo.costume}",
+                    text = "${tr(modInfo.character)} - ${tr(modInfo.costume)}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

@@ -1,5 +1,11 @@
 package com.example.bd2modmanager.ui.screens
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.filled.Language
+import com.example.bd2modmanager.i18n.I18n
+import com.example.bd2modmanager.i18n.tr
+import com.example.bd2modmanager.i18n.trf
 import android.content.Context
 import android.net.Uri
 import android.provider.DocumentsContract
@@ -125,6 +131,7 @@ private fun ShowFilter.accepts(e: CatalogEntry) = when (this) {
 
 /** Game file id a catalog entry corresponds to ("char000101", "illust_dating7"), or null if unknown. */
 private fun fileIdOf(e: CatalogEntry): String? = when {
+    e.unlisted -> e.id
     e.id.isNotEmpty() && e.id.all { it.isDigit() } -> "char" + e.id
     e.id.startsWith("illust_dating", ignoreCase = true) ->
         e.id.lowercase().replace(Regex("_\\d+$"), "")
@@ -198,6 +205,7 @@ fun CharacterCatalogScreen(
     var sortName by rememberSaveable { mutableStateOf(SortMode.NAME.name) }
     var listMode by rememberSaveable { mutableStateOf(false) }
     var onlyWithMods by rememberSaveable { mutableStateOf(false) }
+    var onlyUnlisted by rememberSaveable { mutableStateOf(false) }
     var folderNames by rememberSaveable { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
 
@@ -226,6 +234,23 @@ fun CharacterCatalogScreen(
             }
             .groupBy { ids[it.uri.toString()] }
     }
+    // mods the resolver marked INVALID ("Split Required") match no costume, so they get their own section
+    val invalidMods = remember(mods) {
+        mods.filter { it.resolutionState == ResolutionState.INVALID }.sortedBy { it.name.lowercase() }
+    }
+    // mods whose file id has no slot in catalog.json become extra "New / Unlisted" cards in the normal list
+    val unlistedEntries = remember(entries, modsByFileId) {
+        if (entries.isEmpty()) emptyList() else {
+            val known = entries.mapNotNull { fileIdOf(it) }.toHashSet()
+            modsByFileId.keys.filterNotNull().filter { it !in known }.sorted().map { id ->
+                CatalogEntry(
+                    id = id, character = id.uppercase(), costume = "New / Unlisted",
+                    url = "", flags = 0, num = 0, unlisted = true
+                )
+            }
+        }
+    }
+    val allEntries = remember(entries, unlistedEntries) { entries + unlistedEntries }
     // skeleton until the catalog, the folder scan and the mod -> costume matching are all ready
     val loading = scanning || entries.isEmpty() || fileIds == null || fileKinds == null
     fun modsFor(e: CatalogEntry): List<ModInfo> {
@@ -234,10 +259,11 @@ fun CharacterCatalogScreen(
         return modsByFileId[key].orEmpty().sortedWith(order)
     }
 
-    val filtered = remember(entries, query, show, sort, onlyWithMods, modsByFileId, modTimes) {
+    val filtered = remember(allEntries, query, show, sort, onlyWithMods, onlyUnlisted, modsByFileId, modTimes) {
         val q = query.trim().lowercase()
-        val list = entries.filter {
+        val list = allEntries.filter {
             show.accepts(it) &&
+                (!onlyUnlisted || it.unlisted) &&
                 (!onlyWithMods || modsFor(it).isNotEmpty()) &&
                 (q.isEmpty() || (it.character + " " + it.id + " " + it.costume).lowercase().contains(q))
         }
@@ -262,23 +288,26 @@ fun CharacterCatalogScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            FilterChip(selected = !listMode, onClick = { listMode = false }, label = { Text("Grid") })
-            FilterChip(selected = listMode, onClick = { listMode = true }, label = { Text("List") })
+            FilterChip(selected = !listMode, onClick = { listMode = false }, label = { Text(tr("Grid")) })
+            FilterChip(selected = listMode, onClick = { listMode = true }, label = { Text(tr("List")) })
             Spacer(Modifier.weight(1f))
+            IconButton(onClick = { I18n.pickerOpen = true }) {
+                Icon(Icons.Default.Language, contentDescription = tr("Language"))
+            }
             Box {
                 IconButton(onClick = { menuOpen = true }) {
                     Icon(
                         Icons.Default.FilterList,
-                        contentDescription = "Filter",
+                        contentDescription = tr("Filter"),
                         tint = if (show != ShowFilter.ALL || sort != SortMode.NAME)
                             MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                     )
                 }
                 DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                    MenuLabel("Show")
+                    MenuLabel(tr("Show"))
                     ShowFilter.values().forEach { f ->
                         DropdownMenuItem(
-                            text = { Text(f.label) },
+                            text = { Text(tr(f.label)) },
                             trailingIcon = {
                                 if (f == show) Icon(Icons.Default.Check, contentDescription = null)
                             },
@@ -286,10 +315,10 @@ fun CharacterCatalogScreen(
                         )
                     }
                     HorizontalDivider()
-                    MenuLabel("Sort")
+                    MenuLabel(tr("Sort"))
                     SortMode.values().forEach { s ->
                         DropdownMenuItem(
-                            text = { Text(s.label) },
+                            text = { Text(tr(s.label)) },
                             trailingIcon = {
                                 if (s == sort) Icon(Icons.Default.Check, contentDescription = null)
                             },
@@ -303,24 +332,31 @@ fun CharacterCatalogScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 2.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             FilterChip(
                 selected = onlyWithMods,
                 onClick = { onlyWithMods = !onlyWithMods },
-                label = { Text("Only with mods") }
+                label = { Text(tr("Only with mods")) }
+            )
+            Spacer(Modifier.width(8.dp))
+            FilterChip(
+                selected = onlyUnlisted,
+                onClick = { onlyUnlisted = !onlyUnlisted },
+                label = { Text(tr("Unlisted only")) }
             )
             Spacer(Modifier.width(8.dp))
             FilterChip(
                 selected = folderNames,
                 onClick = { folderNames = !folderNames },
-                label = { Text("Folder names") }
+                label = { Text(tr("Folder names")) }
             )
             if (!loading) {
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    text = "${filtered.size} items  -  with mods $ownedCount",
+                    text = trf("{count} items  -  with mods {ownedCount}", "count" to filtered.size, "ownedCount" to ownedCount),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -332,7 +368,7 @@ fun CharacterCatalogScreen(
         } else if (filtered.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = "No results.",
+                    text = tr("No results."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -386,7 +422,58 @@ fun CharacterCatalogScreen(
                 } else {
                     items(filtered, key = { it.id }) { e -> Item(e, showCharacter = true) }
                 }
+
+                if (invalidMods.isNotEmpty()) {
+                    item(span = { GridItemSpan(maxLineSpan) }) {
+                        val picked = invalidMods.count { it.uri in selectedMods }
+                        CharacterHeader(
+                            name = trf("Invalid / Split Required ({count})", "count" to invalidMods.size),
+                            state = when {
+                                picked == 0 -> ToggleableState.Off
+                                picked == invalidMods.size -> ToggleableState.On
+                                else -> ToggleableState.Indeterminate
+                            },
+                            enabled = true,
+                            onClick = { onToggle(invalidMods) }
+                        )
+                    }
+                    items(invalidMods, key = { "invalid:" + it.uri }, span = { GridItemSpan(maxLineSpan) }) { m ->
+                        InvalidModRow(m, m.uri in selectedMods) { onToggle(listOf(m)) }
+                    }
+                }
             }
+        }
+    }
+}
+
+/** One mod the resolver could not map to a single target ("Split Required"). Tap selects it, like in the List tab. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun InvalidModRow(mod: ModInfo, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(14.dp)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .then(if (selected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape) else Modifier)
+            .combinedClickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        androidx.compose.material3.Checkbox(checked = selected, onCheckedChange = { onClick() })
+        Column(modifier = Modifier.weight(1f).padding(start = 4.dp)) {
+            Text(
+                text = mod.name,
+                style = MaterialTheme.typography.bodyMedium,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = tr("Invalid Mod - Split Required"),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.error
+            )
         }
     }
 }
@@ -466,7 +553,7 @@ private fun CatalogSkeleton(listMode: Boolean) {
 @Composable
 private fun Portrait(url: String, modifier: Modifier = Modifier) {
     AsyncImage(
-        model = ImageRequest.Builder(LocalContext.current).data(url).crossfade(true).build(),
+        model = ImageRequest.Builder(LocalContext.current).data(url.ifEmpty { null }).crossfade(true).build(),
         contentDescription = null,
         contentScale = ContentScale.Crop,
         alignment = Alignment.TopCenter,
@@ -530,7 +617,7 @@ private fun InteractiveCell(
         if (selected) {
             Icon(
                 imageVector = Icons.Default.CheckCircle,
-                contentDescription = "Selected",
+                contentDescription = tr("Selected"),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .align(checkAlignment)
@@ -571,7 +658,7 @@ private fun InteractiveCell(
                             ) {
                                 Icon(
                                     imageVector = kind.icon,
-                                    contentDescription = "Preview ${kind.label}: ${mod.name}",
+                                    contentDescription = trf("Preview {kind}: {mod}", "kind" to tr(kind.label), "mod" to mod.name),
                                     tint = Color.White,
                                     modifier = Modifier.size(22.dp)
                                 )
@@ -687,7 +774,7 @@ private fun MissingBadge(icon: ImageVector) {
 
 /** Card caption: the costume name, or the mod folder name(s) when "Folder names" is on. */
 private fun cellLabel(e: CatalogEntry, cellMods: List<ModInfo>, folderNames: Boolean): String =
-    if (folderNames && cellMods.isNotEmpty()) cellMods.joinToString("\n") { it.name } else e.costume
+    if (folderNames && cellMods.isNotEmpty()) cellMods.joinToString("\n") { it.name } else tr(e.costume)
 
 @Composable
 private fun CatalogRow(
@@ -750,7 +837,7 @@ private fun CatalogRow(
 private fun StatusPill(kind: ModKind, count: Int) {
     val color = if (count > 0) kind.color else MissingGrey
     val times = if (count > 1) " ×$count" else ""
-    val name = if (kind == ModKind.DATING) "♥" else kind.label.uppercase()
+    val name = if (kind == ModKind.DATING) "♥" else tr(kind.label).uppercase()
     Text(
         text = name + times + if (count > 0) " ✓" else " ✗",
         color = color,

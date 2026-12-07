@@ -1,5 +1,6 @@
 package com.example.bd2modmanager.ui.screens
 
+import com.example.bd2modmanager.i18n.tr
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -102,7 +103,7 @@ fun CostumeGridScreen(
             FilterChip(
                 selected = onlyWithMods,
                 onClick = { onlyWithMods = !onlyWithMods },
-                label = { Text("Only with mods") }
+                label = { Text(tr("Only with mods")) }
             )
             Spacer(Modifier.width(12.dp))
             Text(
@@ -215,7 +216,7 @@ private fun CostumeCell(
         if (isSelected) {
             Icon(
                 imageVector = Icons.Default.CheckCircle,
-                contentDescription = "Selected",
+                contentDescription = tr("Selected"),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
