@@ -14,6 +14,42 @@
 
 ---
 
+# 🙏 เครดิตและการให้เกียรติต้นฉบับ
+
+โปรเจกต์นี้พัฒนาต่อยอดจาก **[BDroid X](https://github.com/Ark-Repoleved/BDroid_X)** ซึ่งพัฒนาโดย **Ark-Repoleved**
+
+ขอขอบคุณผู้พัฒนาต้นฉบับสำหรับการสร้างโปรเจกต์พื้นฐาน รวมถึงแนวคิดและผลงานที่ทำให้สามารถนำมาต่อยอดและพัฒนาความสามารถเพิ่มเติมได้
+
+โปรเจกต์นี้ยังคงให้เครดิต ประกาศลิขสิทธิ์ และเงื่อนไข License ของผู้พัฒนาดั้งเดิมตามที่กำหนดไว้
+
+นอกจากนี้ยังขอขอบคุณโปรเจกต์ Open Source อื่น ๆ ที่มีส่วนช่วยในการพัฒนา ได้แก่
+
+- [browndust2-repacker-android](https://codeberg.org/kxdekxde/browndust2-repacker-android)
+- [ReDustX](https://github.com/Jelosus2/ReDustX)
+- [UnityPy](https://github.com/K0lb3/UnityPy)
+- [astc-encoder](https://github.com/ARM-software/astc-encoder)
+
+โปรดตรวจสอบไฟล์ `LICENSE` ภายใน Repository สำหรับรายละเอียดเกี่ยวกับลิขสิทธิ์และเงื่อนไขการใช้งาน
+
+**ขอขอบคุณ Ark-Repoleved และผู้มีส่วนร่วมทุกคนในโปรเจกต์ต้นฉบับ**
+
+## 🤖 AI-Assisted Development
+
+โปรเจกต์นี้ได้รับการพัฒนาโดยมีเครื่องมือ AI เป็นผู้ช่วย:
+
+- **Claude (Anthropic):** ช่วยเหลือในการพัฒนา
+- **ChatGPT (OpenAI):** ช่วยเหลือในการพัฒนา
+
+เครื่องมือ AI ได้รับการระบุถึงในฐานะผู้ช่วยในการพัฒนา ขณะที่ความเป็นเจ้าของโปรเจกต์และการตัดสินใจขั้นสุดท้ายยังคงเป็นของผู้ดูแลหลัก
+
+## ❤️ สนับสนุนผู้พัฒนาดั้งเดิม
+
+หากต้องการสนับสนุนผู้พัฒนาดั้งเดิมของโปรเจกต์ สามารถร่วมสนับสนุนได้ผ่าน Ko-fi
+
+**[Support the Original Developer](https://ko-fi.com/issekisaji)**
+
+---
+
 # ✨ ฟีเจอร์ที่พัฒนาเพิ่มเติม
 
 ## 🗂️ 1. Character Catalog
@@ -30,9 +66,6 @@
 
 <img width="1800" height="2785" alt="1000229820" src="https://github.com/user-attachments/assets/75f6f4dd-1588-4206-9404-72129f12e97c" />
 <img width="1800" height="2783" alt="1000229821" src="https://github.com/user-attachments/assets/483263e6-2ce2-46f5-93bd-77667a1fc625" />
-
-
-
 
 ## 🔎 2. Advanced Filtering & Sorting
 
@@ -56,7 +89,6 @@
 - Newest mod added to folder — เรียงตามม็อดที่เพิ่มเข้าโฟลเดอร์ล่าสุด
 
 <img width="1800" height="2798" alt="1000229816" src="https://github.com/user-attachments/assets/b2b6cdcd-0229-47b3-b1c3-994ad1dafdb1" />
-
 
 ## 🆕 3. Unlisted Mods
 
@@ -107,7 +139,6 @@
 
 <img width="1800" height="2799" alt="1000229818" src="https://github.com/user-attachments/assets/d3aff3bf-f223-41c8-9ac3-f346ffedb013" />
 
-
 ## 📊 6. Detailed Scan Progress
 
 ปรับปรุงการแสดงสถานะระหว่างการตรวจสอบและสแกนม็อด เพื่อให้ผู้ใช้ทราบว่าแอปกำลังดำเนินการในขั้นตอนใด
@@ -143,8 +174,6 @@
 
 ---
 
----
-
 # 📥 ดาวน์โหลด
 
 สามารถดาวน์โหลดเวอร์ชันล่าสุดของ Fork นี้ได้จากหน้า GitHub Releases
@@ -160,35 +189,6 @@
 สำหรับคู่มือพื้นฐานเกี่ยวกับการติดตั้งแอป การเตรียมไฟล์ม็อด การใช้งาน Shizuku การติดตั้งม็อด และเครื่องมืออื่น ๆ สามารถดูได้จากเอกสารของโปรเจกต์ต้นฉบับ
 
 **[Original BDroid X Documentation](https://github.com/Ark-Repoleved/BDroid_X)**
-
----
-
-# 🙏 เครดิตและการให้เกียรติต้นฉบับ
-
-โปรเจกต์นี้พัฒนาต่อยอดจาก **[BDroid X](https://github.com/Ark-Repoleved/BDroid_X)** ซึ่งพัฒนาโดย **Ark-Repoleved**
-
-ขอขอบคุณผู้พัฒนาต้นฉบับสำหรับการสร้างโปรเจกต์พื้นฐาน รวมถึงแนวคิดและผลงานที่ทำให้สามารถนำมาต่อยอดและพัฒนาความสามารถเพิ่มเติมได้
-
-โปรเจกต์นี้ยังคงให้เครดิต ประกาศลิขสิทธิ์ และเงื่อนไข License ของผู้พัฒนาดั้งเดิมตามที่กำหนดไว้
-
-นอกจากนี้ยังขอขอบคุณโปรเจกต์ Open Source อื่น ๆ ที่มีส่วนช่วยในการพัฒนา ได้แก่
-
-- [browndust2-repacker-android](https://codeberg.org/kxdekxde/browndust2-repacker-android)
-- [ReDustX](https://github.com/Jelosus2/ReDustX)
-- [UnityPy](https://github.com/K0lb3/UnityPy)
-- [astc-encoder](https://github.com/ARM-software/astc-encoder)
-
-โปรดตรวจสอบไฟล์ `LICENSE` ภายใน Repository สำหรับรายละเอียดเกี่ยวกับลิขสิทธิ์และเงื่อนไขการใช้งาน
-
-**ขอขอบคุณ Ark-Repoleved และผู้มีส่วนร่วมทุกคนในโปรเจกต์ต้นฉบับ**
-
----
-
-# ❤️ สนับสนุนผู้พัฒนาดั้งเดิม
-
-หากต้องการสนับสนุนผู้พัฒนาดั้งเดิมของโปรเจกต์ สามารถร่วมสนับสนุนได้ผ่าน Ko-fi
-
-**[Support the Original Developer](https://ko-fi.com/issekisaji)**
 
 ---
 
