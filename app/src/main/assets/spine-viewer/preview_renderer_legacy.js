@@ -295,11 +295,16 @@ function setupEventListeners() {
     const mainPanel = getById('main');
     const toggleButton = getById('toggle-button');
     const updateButtonText = () => {
-        toggleButton.innerText = mainPanel.classList.contains('side-collapsed') ? '‹' : '›';
+        toggleButton.innerText = mainPanel.classList.contains('side-collapsed') ? '▴' : '▾';
     };
     toggleButton.addEventListener('click', () => {
         mainPanel.classList.toggle('side-collapsed');
         updateButtonText();
+        // the scene height changes: resize the canvas after the slide animation and re-center the model
+        setTimeout(() => {
+            window.dispatchEvent(new Event('resize'));
+            resetPosition();
+        }, 250);
     });
     // Set initial state for toggle button text
     updateButtonText();
