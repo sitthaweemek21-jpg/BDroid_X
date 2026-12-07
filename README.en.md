@@ -28,6 +28,10 @@ An improved catalog system that organizes mods by character and costume, making 
 - Displays the total number of items and the number of items with available mods.
 - Shows IDLE and CUTSCENE information for individual entries.
 
+<img width="1800" height="2785" alt="1000229820" src="https://github.com/user-attachments/assets/a818ef3f-c630-4560-a7ba-f706d71bae3d" />
+<img width="1800" height="2783" alt="1000229821" src="https://github.com/user-attachments/assets/32f014f9-7c1c-43fa-ad22-bc2ccb601df5" />
+
+
 ## 🔎 2. Advanced Filtering & Sorting
 
 Additional filtering and sorting options help users find and manage mods more efficiently.
@@ -48,6 +52,9 @@ Additional filtering and sorting options help users find and manage mods more ef
 - Name A-Z — Sort entries alphabetically.
 - Newest costume (game) — Sort by the newest costume released in the game.
 - Newest mod added to folder — Sort by the most recently added mod folder.
+
+<img width="1800" height="2798" alt="1000229816" src="https://github.com/user-attachments/assets/2c393df9-d4e1-4501-8c1c-35ae6a9ab0b2" />
+
 
 ## 🆕 3. Unlisted Mods
 
@@ -95,6 +102,9 @@ Language features:
 - Supports System Default to follow the device's language settings.
 - Change the language later without reinstalling the app.
 - Additional languages can be added through localization files.
+
+<img width="1800" height="2799" alt="1000229818" src="https://github.com/user-attachments/assets/c1b40d69-d0a2-4d7f-8c9b-26e592ae9c25" />
+
 
 ## 📊 6. Detailed Scan Progress
 
