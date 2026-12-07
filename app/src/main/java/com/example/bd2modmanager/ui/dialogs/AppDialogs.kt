@@ -1,5 +1,6 @@
 package com.example.bd2modmanager.ui.dialogs
 
+import com.example.bd2modmanager.i18n.tr
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -55,8 +56,8 @@ fun UnpackDialog(
                 onDismiss()
             }
         },
-        icon = { Icon(Icons.Default.Unarchive, contentDescription = "Unpack Bundle") },
-        title = { Text("Unpack Bundle") },
+        icon = { Icon(Icons.Default.Unarchive, contentDescription = tr("Unpack Bundle")) },
+        title = { Text(tr("Unpack Bundle")) },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 when (val state = unpackState) {
@@ -321,7 +322,7 @@ fun UninstallConfirmationDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel")
+                Text(tr("Cancel"))
             }
         }
     )
