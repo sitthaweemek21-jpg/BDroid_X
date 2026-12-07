@@ -53,7 +53,11 @@ html, body {
     font-size: 14px;
 }
 
-/* --- Layout --- */
+/* --- Layout (controls panel is a bottom sheet) --- */
+:root {
+    --side-h: min(46vh, 360px);
+}
+
 #main {
     position: relative;
     width: 100%;
@@ -62,59 +66,60 @@ html, body {
 }
 
 #scene {
-    height: 100%;
-    margin-right: 320px; /* Default: Open state */
-    transition: margin-right var(--transition-speed) ease-in-out;
+    height: calc(100% - var(--side-h)); /* Default: sheet open */
+    transition: height var(--transition-speed) ease-in-out;
 }
 
 #main.side-collapsed #scene {
-    margin-right: 0; /* Collapsed state */
+    height: 100%; /* Collapsed state */
 }
 
 #side {
     position: absolute;
-    top: 0;
+    left: 0;
     right: 0;
-    width: 320px;
-    height: 100%;
+    bottom: 0;
+    height: var(--side-h);
     background-color: var(--surface-color);
-    padding: 16px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
     overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    border-left: 1px solid var(--border-color);
-    transform: translateX(0); /* Default: Open state */
+    overscroll-behavior: contain;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    align-content: start;
+    gap: 16px;
+    border-top: 1px solid var(--border-color);
+    transform: translateY(0); /* Default: open state */
     transition: transform var(--transition-speed) ease-in-out;
 }
 
 #main.side-collapsed #side {
-    transform: translateX(100%); /* Collapsed state */
+    transform: translateY(100%); /* Collapsed state */
 }
 
 #toggle-button {
     position: absolute;
-    top: 50%;
-    right: 320px; /* Default: Open state */
-    transform: translateY(-50%);
-    width: 24px;
-    height: 80px;
+    left: 50%;
+    bottom: var(--side-h); /* sits on top of the open sheet */
+    transform: translateX(-50%);
+    width: 80px;
+    height: 26px;
     background-color: var(--surface-color);
     border: 1px solid var(--border-color);
-    border-right: none;
+    border-bottom: none;
     color: var(--text-color);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--border-radius) 0 0 var(--border-radius);
-    font-size: 18px;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+    font-size: 16px;
     z-index: 20;
-    transition: right var(--transition-speed) ease-in-out;
+    transition: bottom var(--transition-speed) ease-in-out;
 }
 
 #main.side-collapsed #toggle-button {
-    right: 0; /* Collapsed state */
+    bottom: 0; /* Collapsed state */
 }
 
 
@@ -227,7 +232,7 @@ button:active {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    max-height: 250px;
+    max-height: 160px;
     overflow-y: auto;
     padding-right: 6px; /* For scrollbar */
 }
