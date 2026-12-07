@@ -47,7 +47,11 @@ class ModRepository(
         val modDetails: ModDetails
     )
 
-    suspend fun scanMods(dirUri: Uri, onProgress: (Float) -> Unit = {}): List<ModInfo> {
+    suspend fun scanMods(
+        dirUri: Uri,
+        onProgress: (Float) -> Unit = {},
+        onPhase: (String) -> Unit = {}
+    ): List<ModInfo> {
         return withContext(Dispatchers.IO) {
             onProgress(0f)
             val existingCache = loadModCache()
@@ -150,6 +154,7 @@ class ModRepository(
             }
 
             onProgress(0.85f)
+            onPhase("Starting resolver...")
             if (candidates.isNotEmpty()) {
                 if (!Python.isStarted()) {
                     Python.start(com.chaquo.python.android.AndroidPlatform(context))
@@ -171,7 +176,7 @@ class ModRepository(
                     batchPayload.toString(),
                     context.filesDir.absolutePath,
                     selectedQuality
-                ) { }
+                ) { msg -> onPhase(msg) }
 
                 val resultsById = mutableMapOf<Int, JSONObject>()
                 if (batchSuccess && batchResults != null) {

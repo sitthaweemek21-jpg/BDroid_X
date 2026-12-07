@@ -13,7 +13,9 @@ data class CatalogEntry(
     /** bit 1 = idle mod exists, bit 2 = cutscene mod exists */
     val flags: Int,
     /** release order helper used for "Newest" sorting (higher = newer) */
-    val num: Int
+    val num: Int,
+    /** true = mod file id has no slot in catalog.json (new / unlisted costume) */
+    val unlisted: Boolean = false
 ) {
     val hasIdle: Boolean get() = flags and 1 != 0
     val hasCutscene: Boolean get() = flags and 2 != 0
