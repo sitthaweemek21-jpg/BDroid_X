@@ -4,85 +4,119 @@
 
 # BrownDust 2 Android Mod Manager
 
-**Manage and install BrownDust 2 mods directly on your Android device, with additional features designed to make browsing, selecting, and managing mods easier.**
+**A tool for managing and installing BrownDust 2 mods on Android, with additional features that make finding, selecting, and managing mods more convenient.**
 
-This project is a community-maintained fork of [Ark-Repoleved/BDroid_X](https://github.com/Ark-Repoleved/BDroid_X), focusing on improving the Character Catalog, handling mods that are not listed in the catalog, providing advanced filtering and sorting options, supporting multiple languages, and enhancing the user interface.
+This project is a community fork built on top of [Ark-Repoleved/BDroid_X](https://github.com/Ark-Repoleved/BDroid_X). It focuses on improving the Character Catalog, handling mods that have no entry in the Catalog, filtering and sorting, multilingual support, and the user interface.
 
-**Original Repository:** [Ark-Repoleved/BDroid_X](https://github.com/Ark-Repoleved/BDroid_X)
+**Original repository:** [Ark-Repoleved/BDroid_X](https://github.com/Ark-Repoleved/BDroid_X)
 
-**This Fork:** [sitthaweemek21-jpg/BDroid_X](https://github.com/sitthaweemek21-jpg/BDroid_X)
+**This repository:** [sitthaweemek21-jpg/BDroid_X](https://github.com/sitthaweemek21-jpg/BDroid_X)
 
 ---
 
-# ✨ Fork Enhancements
+# 🙏 Credits and Acknowledgment of the Original Project
+
+This project is built on top of **[BDroid X](https://github.com/Ark-Repoleved/BDroid_X)**, developed by **Ark-Repoleved**.
+
+Many thanks to the original developer for creating the foundation of the project, along with the ideas and work that made it possible to build on it and add further capabilities.
+
+This project continues to honor the original developer's credits, copyright notices, and license terms as specified.
+
+We also thank the following open-source projects that contributed to development:
+
+- [browndust2-repacker-android](https://codeberg.org/kxdekxde/browndust2-repacker-android)
+- [ReDustX](https://github.com/Jelosus2/ReDustX)
+- [UnityPy](https://github.com/K0lb3/UnityPy)
+- [astc-encoder](https://github.com/ARM-software/astc-encoder)
+
+Please see the `LICENSE` file in the repository for details on copyright and terms of use.
+
+**Thank you to Ark-Repoleved and everyone who contributed to the original project.**
+
+## 🤖 AI-Assisted Development
+
+This project was developed with the help of AI tools:
+
+- **Claude (Anthropic):** development assistance
+- **ChatGPT (OpenAI):** development assistance
+
+AI tools are credited as development assistants, while ownership of the project and final decisions remain with the main maintainer.
+
+## ❤️ Support the Original Developer
+
+If you would like to support the original developer, you can do so through Ko-fi.
+
+**[Support the Original Developer](https://ko-fi.com/issekisaji)**
+
+---
+
+# ✨ Added Features
 
 ## 🗂️ 1. Character Catalog
 
-An improved catalog system that organizes mods by character and costume, making it easier to browse, find, and manage your mods.
+An improved Catalog system that organizes mods by character and costume, making it easier to find and select the mods you want.
 
-- Organizes mods by character.
-- Supports two display modes: Grid and List.
-- Displays preview images for individual costumes and mods.
-- Allows individual mod selection.
-- Supports group selection through character-level checkboxes.
-- Displays the total number of items and the number of items with available mods.
-- Shows IDLE and CUTSCENE information for individual entries.
+- Groups mods by character
+- Supports two display modes: Grid and List
+- Shows preview images for each costume and mod
+- Supports selecting mods individually
+- Includes a checkbox to select all mods for a character group
+- Shows the total number of entries and the number of entries that have mods
+- Shows IDLE and CUTSCENE information for each entry
 
-<img width="1800" height="2785" alt="1000229820" src="https://github.com/user-attachments/assets/a818ef3f-c630-4560-a7ba-f706d71bae3d" />
-<img width="1800" height="2783" alt="1000229821" src="https://github.com/user-attachments/assets/32f014f9-7c1c-43fa-ad22-bc2ccb601df5" />
-
+<img width="1800" height="2785" alt="1000229820" src="https://github.com/user-attachments/assets/75f6f4dd-1588-4206-9404-72129f12e97c" />
+<img width="1800" height="2783" alt="1000229821" src="https://github.com/user-attachments/assets/483263e6-2ce2-46f5-93bd-77667a1fc625" />
 
 ## 🔎 2. Advanced Filtering & Sorting
 
-Additional filtering and sorting options help users find and manage mods more efficiently.
+Adds filtering and sorting so you can find the mods you want more quickly.
 
-**Filtering Options**
+**Filter options**
 
-- All — Display all entries.
-- IDLE + CUTSCENE — Show entries that have both types.
-- IDLE only — Show entries with IDLE only.
-- CUTSCENE only — Show entries with CUTSCENE only.
-- Neither — Show entries without either type.
-- Only with mods — Display only characters that have available mods.
-- Unlisted only — Display only mods that are not listed in the catalog.
-- Folder names — Display mod folder names.
+- All — show all entries
+- IDLE + CUTSCENE — show entries that have both types
+- IDLE only — show only IDLE
+- CUTSCENE only — show only CUTSCENE
+- Neither — show entries that have neither type
+- Only with mods — show only characters that have mods
+- Unlisted only — show only mods that are not in the Catalog
+- Folder names — show the mods' folder names
 
-**Sorting Options**
+**Sorting options**
 
-- Name A-Z — Sort entries alphabetically.
-- Newest costume (game) — Sort by the newest costume released in the game.
-- Newest mod added to folder — Sort by the most recently added mod folder.
+- Name A-Z — sort by name
+- Newest costume (game) — sort by the newest costume in the game
+- Newest mod added to folder — sort by the most recently added mod in the folder
 
-<img width="1800" height="2798" alt="1000229816" src="https://github.com/user-attachments/assets/2c393df9-d4e1-4501-8c1c-35ae6a9ab0b2" />
-
+<img width="1800" height="2798" alt="1000229816" src="https://github.com/user-attachments/assets/b2b6cdcd-0229-47b3-b1c3-994ad1dafdb1" />
 
 ## 🆕 3. Unlisted Mods
 
-Support for mods that do not have a matching entry in the Character Catalog, without requiring them to be separated from the regular list.
+Supports mods whose information doesn't match any entry in the Catalog, without having to separate them from the regular list.
 
-- Detects mods that do not match any existing catalog entry.
-- Displays them as cards in the regular list with a `New / Unlisted` status.
-- Uses filenames or File IDs to identify individual entries.
-- Provides a dedicated filter to display Unlisted Mods only.
-- Makes it easier to discover and manage mods that are not yet included in the catalog.
+- Detects mods that have no matching entry in the Catalog
+- Shows them as cards in the regular list, marked with a New / Unlisted status
+- Uses the file name or File ID to identify the entry
+- Can be filtered to show only Unlisted Mods
+- Makes it easier to discover and manage new mods that aren't in the Catalog yet
 
 ## ⚠️ 4. Invalid / Split Required
 
-A dedicated group for managing mods that fail validation or require file splitting before they can be used.
+Adds a group for managing mods that have validation problems or need to be split into separate files before use.
 
-- Adds an `Invalid / Split Required` group at the bottom of the Character Catalog.
-- Displays problematic entries separately from regular catalog entries.
-- Allows users to select and manage entries within the group.
-- Displays mod names and their status for easier identification.
-- Makes it easier to identify mods that require additional attention.
+- Adds an Invalid / Split Required group to the Catalog page
+- Shows problem entries at the bottom of the Catalog
+- Lets you select and manage mods within the group
+- Displays mod names and statuses so they are easy to spot
+- Separates entries that need further review from the regular list
 
 ## 🌐 5. Multilingual Support
 
-A localization system that allows users to choose their preferred language.
+Adds multilingual support so users can choose their preferred language.
 
-**Supports 11 Languages**
+**Supports 11 languages**
 
-| Language | Native Name |
+| Language | Native name |
 |---|---|
 | 🇹🇭 Thai | ไทย |
 | 🇬🇧 English | English |
@@ -96,24 +130,23 @@ A localization system that allows users to choose their preferred language.
 | 🇵🇹 Portuguese | Português |
 | 🇷🇺 Russian | Русский |
 
-Language features:
+Language system capabilities:
 
-- Choose a language when launching the app for the first time.
-- Supports System Default to follow the device's language settings.
-- Change the language later without reinstalling the app.
-- Additional languages can be added through localization files.
+- Choose a language the first time you open the app
+- Supports System Default, which follows the device's language setting
+- Change the language later without reinstalling the app
+- More languages can be added in the future through Localization files
 
-<img width="1800" height="2799" alt="1000229818" src="https://github.com/user-attachments/assets/c1b40d69-d0a2-4d7f-8c9b-26e592ae9c25" />
-
+<img width="1800" height="2799" alt="1000229818" src="https://github.com/user-attachments/assets/d3aff3bf-f223-41c8-9ac3-f346ffedb013" />
 
 ## 📊 6. Detailed Scan Progress
 
-Improved progress reporting during mod scanning and processing, helping users understand what the app is currently doing.
+Improved status display while checking and scanning mods, so users can tell which step the app is currently working on.
 
-- Displays status messages below the progress bar.
-- Provides descriptions of individual processing stages.
-- Provides feedback when a processing stage takes longer than expected.
-- Helps users distinguish normal processing from potentially delayed operations.
+- Shows a status message below the percentage bar
+- Shows details for each step of the process
+- Warns when a step is taking unusually long
+- Makes it easier to tell normal processing apart from a stalled task
 
 Example status messages:
 
@@ -123,104 +156,45 @@ Example status messages:
 
 ## 📱 7. Improved Viewer UI
 
-Redesigned the Viewer interface to provide a more convenient experience on mobile devices.
+Improved the Viewer's user interface to better suit mobile devices.
 
-- Replaces the traditional Sidebar with a Bottom Sheet at the bottom of the screen.
-- Supports collapsing and expanding the control panel.
-- Automatically arranges controls to better fit different screen sizes.
-- Improves the available viewing area for animations.
-- Makes viewer options easier to access.
+- Replaced the Sidebar with a Bottom Sheet at the bottom of the screen
+- Supports collapsing and expanding the control panel
+- Rearranged the Controls to fit the screen size
+- Adjusted the position and display area to suit viewing animations
+- Made the various options easier to reach
 
 ## 🎨 8. Light Theme Improvements
 
-Improved the background and visual consistency of the Light Theme.
+Improved the background and appearance of the Light Theme for greater consistency.
 
-- Sets the main background color to `#E7E9EB`.
-- Applies consistent background colors throughout the app.
-- Improves the overall visual consistency of UI elements.
-
----
-
-# 📸 Screenshots & UI Preview
-
-Explore screenshots showcasing the interface and additional features introduced in this fork.
-
-## Character Catalog — List View
-
-Browse mods organized by character and costume in a structured list layout. Individual mods can be selected and managed through character groups.
-
-![Character Catalog List View](./docs/screenshots/catalog-list.jpg)
-
-## Multilingual Support — Language Selection
-
-Choose from 11 supported languages, with an additional System Default option.
-
-![Language Selection](./docs/screenshots/language-selection.jpg)
-
-## Catalog — Filtering & Sorting
-
-Filter mod entries by type and availability, and sort them using different criteria to find the mods you need more easily.
-
-![Catalog Filtering and Sorting](./docs/screenshots/catalog-filter.jpg)
-
-## Character Catalog — Grid View
-
-Browse mods visually using preview cards organized by character, making it easier to identify and select individual costumes.
-
-![Character Catalog Grid View](./docs/screenshots/catalog-grid.jpg)
+- Changed the main background color to `#E7E9EB`
+- Made background colors consistent throughout the app
+- Improved the visual harmony of the UI elements
 
 ---
 
-# 📥 Downloads
+# 📥 Download
 
-Download the latest version of this fork from the GitHub Releases page.
+You can download the latest version of this fork from the GitHub Releases page.
 
 **[Download BDroid X Releases](https://github.com/sitthaweemek21-jpg/BDroid_X/releases)**
 
-Available downloads and version information can be found on the Releases page.
+The Releases page has downloadable files for each published version.
 
 ---
 
-# 📖 Documentation
+# 📖 User Guide
 
-For general instructions covering app installation, mod preparation, Shizuku integration, mod installation, and other core utilities, please refer to the original project's documentation.
+For the basic guide to installing the app, preparing mod files, using Shizuku, installing mods, and other tools, please see the original project's documentation.
 
 **[Original BDroid X Documentation](https://github.com/Ark-Repoleved/BDroid_X)**
 
 ---
 
-# 🙏 Credits & Attribution
-
-This project is based on **[BDroid X](https://github.com/Ark-Repoleved/BDroid_X)**, originally developed by **Ark-Repoleved**.
-
-Special thanks to the original developer for creating the foundational project, including the concepts and implementation that made further improvements and additional features possible.
-
-All original credits, copyright notices, and license terms are retained in accordance with the original project.
-
-We would also like to acknowledge the following open-source projects that contributed to the development:
-
-- [browndust2-repacker-android](https://codeberg.org/kxdekxde/browndust2-repacker-android)
-- [ReDustX](https://github.com/Jelosus2/ReDustX)
-- [UnityPy](https://github.com/K0lb3/UnityPy)
-- [astc-encoder](https://github.com/ARM-software/astc-encoder)
-
-Please refer to the `LICENSE` file in this repository for additional copyright and licensing information.
-
-**Special thanks to Ark-Repoleved and everyone who contributed to the original project.**
-
----
-
-# ❤️ Support the Original Developer
-
-If you would like to support the original developer of this project, consider making a contribution through Ko-fi.
-
-**[Support the Original Developer](https://ko-fi.com/issekisaji)**
-
----
-
 # ⭐ Stars Over Time
 
-Track the star history of this repository using Star History.
+You can follow this repository's star count history on Star History.
 
 <a href="https://www.star-history.com/?repos=sitthaweemek21-jpg%2FBDroid_X&type=date&legend=bottom-right">
  <picture>
@@ -234,8 +208,8 @@ Track the star history of this repository using Star History.
 
 ## About This Fork
 
-This is an independently maintained community fork and is not an official project or release from the original developer.
+This project is an independently developed community fork. It is not an official product or release from the original developer.
 
-The goal is to build upon the original project, improve the user experience, and provide additional tools for managing BrownDust 2 mods.
+The goal of development is to build on the original capabilities, improve the user experience, and make mod management more convenient for BrownDust 2 players.
 
-Thank you to everyone who takes an interest in this project, tries it out, and supports its development.
+Thank you to everyone who has shown interest, tried it out, and supported the development of this BDroid X fork.
