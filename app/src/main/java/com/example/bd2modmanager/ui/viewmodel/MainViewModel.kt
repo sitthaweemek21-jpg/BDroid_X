@@ -1,5 +1,7 @@
 package com.example.bd2modmanager.ui.viewmodel
 
+import com.example.bd2modmanager.i18n.tr
+import com.example.bd2modmanager.i18n.trf
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
@@ -64,6 +66,10 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
     private val _scanProgress = MutableStateFlow(0f)
     /** 0f..1f progress of the current mod-folder scan (only meaningful while isLoading). */
     val scanProgress: StateFlow<Float> = _scanProgress.asStateFlow()
+
+    private val _scanPhase = MutableStateFlow("")
+    /** Last status message of the current scan (resolver steps); empty when there is none. */
+    val scanPhase: StateFlow<String> = _scanPhase.asStateFlow()
 
     private val _isUpdatingCharacters = MutableStateFlow(false)
     val isUpdatingCharacters: StateFlow<Boolean> = _isUpdatingCharacters.asStateFlow()
@@ -380,7 +386,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         }
 
         try {
-            updateJobStatus(hashedName, JobStatus.Installing("Extracting mod files..."))
+            updateJobStatus(hashedName, JobStatus.Installing(tr("Extracting mod files...")))
 
             if (modAssetsDir.exists()) modAssetsDir.deleteRecursively()
             modAssetsDir.mkdirs()
@@ -426,8 +432,8 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
             for ((index, candidate) in candidates.withIndex()) {
                 updateJobStatus(hashedName, JobStatus.Downloading(
-                    if (index == 0) "Downloading bundle..."
-                    else "Trying alternative bundle (${index + 1}/${candidates.size})..."
+                    if (index == 0) tr("Downloading bundle...")
+                    else trf("Trying alternative bundle ({current}/{total})...", "current" to index + 1, "total" to candidates.size)
                 ))
                 val (downloadSuccess, messageOrPath) = ModdingService.downloadBundle(
                     candidate, selectedQuality.value, bundleCacheDir.absolutePath,
@@ -441,14 +447,14 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 val originalDataCache = File(messageOrPath)
                 val relativePath = originalDataCache.relativeTo(bundleCacheDir)
 
-                updateJobStatus(hashedName, JobStatus.Installing("Waiting to repack..."))
+                updateJobStatus(hashedName, JobStatus.Installing(tr("Waiting to repack...")))
                 val repackedFile = File(context.cacheDir, "repacked/${relativePath.path}")
                 if (repackedFile.exists()) repackedFile.delete()
                 repackedFile.parentFile?.mkdirs()
                 repackedFiles.add(repackedFile)
 
                 val (repackSuccess, repackMessage, unmatched) = repackSemaphore.withPermit {
-                    updateJobStatus(hashedName, JobStatus.Installing("Repacking bundle..."))
+                    updateJobStatus(hashedName, JobStatus.Installing(tr("Repacking bundle...")))
                     ModdingService.repackBundle(
                         originalDataCache.absolutePath,
                         modAssetsDir.absolutePath,
@@ -482,11 +488,11 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             val repackedOutput = chosenRepackedFile
             if (repoPath == null || repackedOutput == null || !repackedOutput.exists()) {
                 val detail = candidateErrors.ifEmpty { listOfNotNull(lastMessage) }.joinToString("\n")
-                throw Exception("Repack failed: $detail")
+                throw Exception(trf("Repack failed: {detail}", "detail" to detail))
             }
 
             val warningMessage = if (bestUnmatchedCount != Int.MAX_VALUE && bestUnmatchedCount > 0) {
-                "Finished with warning: $bestUnmatchedCount file(s) did not match this bundle."
+                trf("Finished with warning: {count} file(s) did not match this bundle.", "count" to bestUnmatchedCount)
             } else null
 
             val publicUri = saveFileToDownloads(context, repackedOutput, repoPath, "Shared")
@@ -494,12 +500,12 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             if (publicUri != null) {
                 updateJobStatus(hashedName, JobStatus.Finished(repoPath, warning = warningMessage))
             } else {
-                throw Exception("Failed to save file to Downloads folder.")
+                throw Exception(tr("Failed to save file to Downloads folder."))
             }
 
         } catch (e: Exception) {
             e.printStackTrace()
-            val fullError = e.message ?: "An unknown error occurred."
+            val fullError = e.message ?: tr("An unknown error occurred.")
             updateJobStatus(hashedName, JobStatus.Failed(displayMessage = fullError, detailedLog = fullError))
         } finally {
             repackedFiles.forEach { file ->
@@ -580,7 +586,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         if (_uninstallState.value !is UninstallState.Idle) return
 
         viewModelScope.launch {
-            _uninstallState.value = UninstallState.Downloading(hashedName, "Starting download...")
+            _uninstallState.value = UninstallState.Downloading(hashedName, tr("Starting download..."))
             val bundleCacheDir = File(context.cacheDir, "bundle_cache").apply { mkdirs() }
             val (success, messageOrPath) = withContext(Dispatchers.IO) {
                 if (!Python.isStarted()) {
@@ -603,7 +609,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                     val command = "mv -f /storage/emulated/0/Download/Shared /storage/emulated/0/Android/data/com.neowizgames.game.browndust2/files/UnityCache/"
                     _uninstallState.value = UninstallState.Finished(command, shizukuAvailable)
                 } else {
-                    _uninstallState.value = UninstallState.Failed("Failed to save original file to Downloads folder.")
+                    _uninstallState.value = UninstallState.Failed(tr("Failed to save original file to Downloads folder."))
                 }
             } else {
                 _uninstallState.value = UninstallState.Failed(messageOrPath)
@@ -623,7 +629,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         val inputFile = _unpackInputFile.value ?: return
 
         viewModelScope.launch {
-            _unpackState.value = UnpackState.Unpacking("Starting unpack...")
+            _unpackState.value = UnpackState.Unpacking(tr("Starting unpack..."))
             val (success, message) = withContext(Dispatchers.IO) {
                 val stamp = System.currentTimeMillis()
                 val tempInputFile = File(context.cacheDir, "temp_unpack_input_$stamp.bundle")
@@ -634,7 +640,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                     }
 
                     val inputStream = context.contentResolver.openInputStream(inputFile)
-                        ?: return@withContext Pair(false, "Could not open the selected file.")
+                        ?: return@withContext Pair(false, tr("Could not open the selected file."))
                     var copiedBytes = 0L
                     inputStream.use { input ->
                         tempInputFile.outputStream().use { output ->
@@ -642,7 +648,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                         }
                     }
                     if (copiedBytes <= 0L || !tempInputFile.exists()) {
-                        return@withContext Pair(false, "Selected file is empty or unreadable.")
+                        return@withContext Pair(false, tr("Selected file is empty or unreadable."))
                     }
 
                     if (tempOutputDir.exists()) tempOutputDir.deleteRecursively()
@@ -674,13 +680,13 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                     }
 
                     if (failedSaves > 0) {
-                        Pair(false, "Saved $savedCount file(s), but failed to save $failedSaves file(s) to Download/outputs.")
+                        Pair(false, trf("Saved {savedCount} file(s), but failed to save {failedCount} file(s) to Download/outputs.", "savedCount" to savedCount, "failedCount" to failedSaves))
                     } else {
-                        Pair(true, "Unpacked $savedCount file(s) to Download/outputs folder.")
+                        Pair(true, trf("Unpacked {count} file(s) to Download/outputs folder.", "count" to savedCount))
                     }
                 } catch (e: Exception) {
                     e.printStackTrace()
-                    Pair(false, e.message ?: "Unpack failed.")
+                    Pair(false, e.message ?: tr("Unpack failed."))
                 } finally {
                     try { tempInputFile.delete() } catch (_: Exception) {}
                     try { tempOutputDir.deleteRecursively() } catch (_: Exception) {}
@@ -707,12 +713,12 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         val modInfo = _modsList.value.find { it.uri == modUri } ?: return
         if (!modInfo.isDirectory) {
             _showMergeDialog.value = true
-            _mergeState.value = MergeState.Failed("Spine merge only supports unzipped mod folders.")
+            _mergeState.value = MergeState.Failed(tr("Spine merge only supports unzipped mod folders."))
             return
         }
 
         _showMergeDialog.value = true
-        _mergeState.value = MergeState.Merging("Preparing files...")
+        _mergeState.value = MergeState.Merging(tr("Preparing files..."))
 
         viewModelScope.launch {
             val tempDir = File(context.cacheDir, "temp_merge_${System.currentTimeMillis()}")
@@ -726,7 +732,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                     tempDir.mkdirs()
 
                     val sourceDoc = DocumentFile.fromTreeUri(context, modInfo.uri)
-                        ?: return@withContext Pair(false, "Failed to access original mod directory.")
+                        ?: return@withContext Pair(false, tr("Failed to access original mod directory."))
 
                     copyDirectoryToCache(context, sourceDoc, tempDir, maxDepth = 0)
 
@@ -764,7 +770,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                             oldDirDoc?.let { copyDirectoryToSaf(context, file, it) }
                         }
                     }
-                    Pair(true, "Successfully merged mod in-place!")
+                    Pair(true, tr("Successfully merged mod in-place!"))
                 }
 
                 _mergeState.value = if (success) {
@@ -774,7 +780,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
-                _mergeState.value = MergeState.Failed(e.message ?: "An unknown error occurred.")
+                _mergeState.value = MergeState.Failed(e.message ?: tr("An unknown error occurred."))
             } finally {
                 withContext(Dispatchers.IO) {
                     if (tempDir.exists()) tempDir.deleteRecursively()
@@ -840,12 +846,17 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
                 withContext(Dispatchers.Main) {
                     _scanProgress.value = 0f
+                    _scanPhase.value = ""
                     _isLoading.value = true
                 }
 
                 isUpdatingCharacters.first { !it } // Wait for character data to be ready
                 try {
-                    val mods = modRepository.scanMods(currentUri) { p -> _scanProgress.value = p }
+                    val mods = modRepository.scanMods(
+                        currentUri,
+                        onProgress = { p -> _scanProgress.value = p },
+                        onPhase = { m -> _scanPhase.value = m }
+                    )
                     withContext(Dispatchers.Main) {
                         _modsList.value = mods
                         _selectedMods.value = emptySet()
@@ -1068,7 +1079,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 } else {
                     tempDir.deleteRecursively()
                     withContext(Dispatchers.Main) {
-                        Toast.makeText(context, "No valid Spine (.skel/.json + .atlas) files found for preview.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, tr("No valid Spine (.skel/.json + .atlas) files found for preview."), Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
