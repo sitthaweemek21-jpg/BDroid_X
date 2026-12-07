@@ -29,7 +29,8 @@
 - แสดงข้อมูล IDLE และ CUTSCENE ของแต่ละรายการ
 
 <img width="1800" height="2785" alt="1000229820" src="https://github.com/user-attachments/assets/75f6f4dd-1588-4206-9404-72129f12e97c" />
-<img width="1800" height="2880" alt="1000229814" src="https://github.com/user-attachments/assets/582ddb63-f1f1-413c-b64a-fd091c929d27" />
+<img width="1800" height="2783" alt="1000229821" src="https://github.com/user-attachments/assets/483263e6-2ce2-46f5-93bd-77667a1fc625" />
+
 
 
 
