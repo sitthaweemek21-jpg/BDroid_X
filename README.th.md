@@ -1,6 +1,6 @@
 [![GitHub All Releases](https://img.shields.io/github/downloads/sitthaweemek21-jpg/BDroid_X/total)](https://github.com/sitthaweemek21-jpg/BDroid_X/releases) [![GitHub Latest Release Downloads](https://img.shields.io/github/downloads/sitthaweemek21-jpg/BDroid_X/latest/total)](https://github.com/sitthaweemek21-jpg/BDroid_X/releases/latest)
 
-[ภาษาไทย](./README.md) | [English](./README.en.md) | [繁體中文](./README.zh-TW.md)
+[ภาษาไทย](./README.th.md) | [English](./README.md) | [繁體中文](./README.zh-TW.md)
 
 # BrownDust 2 Android Mod Manager
 
