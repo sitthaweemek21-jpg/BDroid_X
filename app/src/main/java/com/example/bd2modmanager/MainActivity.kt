@@ -1,5 +1,6 @@
 package com.example.bd2modmanager
 
+import com.example.bd2modmanager.i18n.I18n
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -35,6 +36,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        I18n.init(applicationContext)
         viewModel.initialize(applicationContext)
 
         try {
@@ -49,6 +51,14 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             BD2ModManagerTheme {
+                if (I18n.needsChoice || I18n.pickerOpen) {
+                    LanguageDialog(
+                        initial = I18n.setting ?: I18n.SYSTEM,
+                        dismissible = !I18n.needsChoice,
+                        onDismiss = { I18n.pickerOpen = false },
+                        onApply = { I18n.select(it); I18n.pickerOpen = false }
+                    )
+                }
                 var uninstallConfirmationTarget by remember { mutableStateOf<String?>(null) }
                 var showUnpackDialog by remember { mutableStateOf(false) }
 
