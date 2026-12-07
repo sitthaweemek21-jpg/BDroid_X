@@ -143,34 +143,6 @@
 
 ---
 
-# 📸 Screenshots & UI Preview
-
-ตัวอย่างหน้าจอและความสามารถที่เพิ่มเข้ามาใน Fork นี้
-
-## Character Catalog — List View
-
-แสดงรายการม็อดโดยแยกตามตัวละครและชุด พร้อมข้อมูลของแต่ละรายการ รองรับการเลือกม็อดและจัดการเป็นกลุ่ม
-
-![Character Catalog List View](./docs/screenshots/catalog-list.jpg)
-
-## Multilingual Support — Language Selection
-
-หน้าต่างเลือกภาษาที่รองรับทั้งหมด 11 ภาษา พร้อมตัวเลือก System Default
-
-![Language Selection](./docs/screenshots/language-selection.jpg)
-
-## Catalog — Filtering & Sorting
-
-แสดงตัวเลือกการกรองประเภทม็อดและการเรียงลำดับรายการ ช่วยให้ค้นหาและจัดการม็อดได้สะดวกยิ่งขึ้น
-
-![Catalog Filtering and Sorting](./docs/screenshots/catalog-filter.jpg)
-
-## Character Catalog — Grid View
-
-แสดงม็อดในรูปแบบ Grid พร้อมภาพตัวอย่างของแต่ละชุด แยกตามตัวละคร ช่วยให้เลือกดูม็อดจากภาพได้ง่ายขึ้น
-
-![Character Catalog Grid View](./docs/screenshots/catalog-grid.jpg)
-
 ---
 
 # 📥 ดาวน์โหลด
