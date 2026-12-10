@@ -62,7 +62,7 @@ sealed class JobStatus {
     object Pending : JobStatus()
     data class Downloading(val progressMessage: String = "Waiting...") : JobStatus()
     data class Installing(val progressMessage: String = "Initializing...") : JobStatus()
-    data class Finished(val relativePath: String, val warning: String? = null) : JobStatus()
+    data class Finished(val relativePath: String, val warning: String? = null, val movedDirectly: Boolean = false) : JobStatus()
     data class Failed(val displayMessage: String, val detailedLog: String) : JobStatus()
 }
 
@@ -90,6 +90,7 @@ sealed class UninstallState {
     data class Downloading(val hashedName: String, val progressMessage: String = "Initializing...") : UninstallState()
     data class Finished(val command: String, val shizukuAvailable: Boolean = false) : UninstallState()
     data class Failed(val error: String) : UninstallState()
+    data class Restored(val message: String) : UninstallState()
 }
 
 sealed class MoveState {
