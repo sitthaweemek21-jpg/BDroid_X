@@ -154,5 +154,11 @@
   "Failed to copy files to game directory.": "คัดลอกไฟล์ไปยังโฟลเดอร์เกมไม่สำเร็จ",
   "Shizuku is not running. Please start Shizuku first.": "Shizuku ไม่ได้ทำงานอยู่ โปรดเปิด Shizuku ก่อน",
   "Error: {detail}": "ข้อผิดพลาด: {detail}",
-  "NPC only": "เฉพาะ NPC"
+  "NPC only": "เฉพาะ NPC",
+  "Invalid bundle path.": "พาธของ bundle ไม่ถูกต้อง",
+  "Moving into game...": "กำลังย้ายเข้าเกม...",
+  "Installed directly into the game.": "ติดตั้งเข้าเกมโดยตรงแล้ว",
+  "Restoring original file...": "กำลังคืนไฟล์ต้นฉบับ...",
+  "Original restored from local backup.": "คืนไฟล์ต้นฉบับจากไฟล์สำรองในเครื่องแล้ว",
+  "Mod removed. The game will download the original file when needed.": "ลบ mod แล้ว เกมจะโหลดไฟล์ต้นฉบับเองเมื่อต้องใช้"
 }
