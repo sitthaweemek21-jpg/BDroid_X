@@ -1,5 +1,7 @@
 package com.example.bd2modmanager.service
 
+import com.example.bd2modmanager.i18n.tr
+import com.example.bd2modmanager.i18n.trf
 import android.content.ComponentName
 import android.content.ServiceConnection
 import android.content.pm.PackageManager
@@ -134,22 +136,22 @@ object ShizukuManager {
     suspend fun moveDownloadToGame(): Pair<Boolean, String> = withContext(Dispatchers.IO) {
         try {
             if (!isRunning()) {
-                return@withContext Pair(false, "Shizuku is not running. Please start Shizuku first.")
+                return@withContext Pair(false, tr("Shizuku is not running. Please start Shizuku first."))
             }
 
             if (!hasPermission()) {
                 withContext(Dispatchers.Main) {
                     requestPermission(1001)
                 }
-                return@withContext Pair(false, "Shizuku permission requested. Please grant permission and try again.")
+                return@withContext Pair(false, tr("Shizuku permission requested. Please grant permission and try again."))
             }
 
             val service = ensureServiceBound()
-                ?: return@withContext Pair(false, "Failed to connect to Shizuku file service.")
+                ?: return@withContext Pair(false, tr("Failed to connect to Shizuku file service."))
 
             val sourceDir = java.io.File(DOWNLOAD_SHARED_PATH)
             if (!sourceDir.exists() || !sourceDir.isDirectory) {
-                return@withContext Pair(false, "Download/Shared directory not found.")
+                return@withContext Pair(false, tr("Download/Shared directory not found."))
             }
 
             Log.d("ShizukuManager", "Starting to copy using Shizuku")
@@ -158,14 +160,14 @@ object ShizukuManager {
             if (success) {
                 Log.d("ShizukuManager", "Copy successful, cleaning up source")
                 sourceDir.deleteRecursively()
-                Pair(true, "Files moved to game directory successfully!")
+                Pair(true, tr("Files moved to game directory successfully!"))
             } else {
                 Log.e("ShizukuManager", "Copy failed in ShizukuFileService")
-                Pair(false, "Failed to copy files to game directory.")
+                Pair(false, tr("Failed to copy files to game directory."))
             }
         } catch (e: Exception) {
             Log.e("ShizukuManager", "Error during Shizuku file operation", e)
-            Pair(false, "Error: ${e.message}")
+            Pair(false, trf("Error: {detail}", "detail" to e.message))
         }
     }
 

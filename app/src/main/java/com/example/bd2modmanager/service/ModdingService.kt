@@ -1,6 +1,7 @@
 
 package com.example.bd2modmanager.service
 
+import com.example.bd2modmanager.i18n.tr
 import com.chaquo.python.PyObject
 import com.chaquo.python.Python
 import org.json.JSONArray
@@ -26,7 +27,7 @@ object ModdingService {
             Pair(success, messageOrPath)
         } catch (e: Exception) {
             e.printStackTrace()
-            Pair(false, e.message ?: "An unknown error occurred in Kotlin during download.")
+            Pair(false, e.message ?: tr("An unknown error occurred in Kotlin during download."))
         }
     }
 
@@ -54,7 +55,7 @@ object ModdingService {
             Triple(success, message, unmatched)
         } catch (e: Exception) {
             e.printStackTrace()
-            Triple(false, e.message ?: "An unknown error occurred in Kotlin.", emptyList())
+            Triple(false, e.message ?: tr("An unknown error occurred in Kotlin."), emptyList())
         }
     }
 
@@ -75,7 +76,7 @@ object ModdingService {
             Pair(success, message)
         } catch (e: Exception) {
             e.printStackTrace()
-            Pair(false, e.message ?: "An unknown error occurred in Kotlin during unpack.")
+            Pair(false, e.message ?: tr("An unknown error occurred in Kotlin during unpack."))
         }
     }
 
@@ -117,7 +118,7 @@ object ModdingService {
             Pair(success, message)
         } catch (e: Exception) {
             e.printStackTrace()
-            Pair(false, e.message ?: "An unknown error occurred in Kotlin during spine merge.")
+            Pair(false, e.message ?: tr("An unknown error occurred in Kotlin during spine merge."))
         }
     }
 
