@@ -23,6 +23,7 @@ jobs:
       - name: Build
         run: |
           chmod +x ./gradlew
+          ./gradlew testDebugUnitTest --stacktrace
           ./gradlew assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
