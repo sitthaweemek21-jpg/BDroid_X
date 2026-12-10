@@ -334,6 +334,40 @@ fun UninstallConfirmationDialog(
 }
 
 @Composable
+fun UninstallAllConfirmationDialog(
+    visible: Boolean,
+    onConfirm: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    if (!visible) return
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Default.Warning, contentDescription = tr("Warning")) },
+        title = { Text(tr("Uninstall All Mods")) },
+        text = {
+            Text(
+                tr("Restore the original file for every bundle this app has modded?\n\nOriginals are restored from local backups when available; otherwise the game downloads them again. Requires Shizuku."),
+                textAlign = TextAlign.Center
+            )
+        },
+        confirmButton = {
+            Button(
+                onClick = onConfirm,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+            ) {
+                Text(tr("Confirm"))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(tr("Cancel"))
+            }
+        }
+    )
+}
+
+@Composable
 fun UninstallDialog(
     state: UninstallState,
     moveState: MoveState,
@@ -375,8 +409,10 @@ fun UninstallDialog(
             ) {
                 when (state) {
                     is UninstallState.Downloading -> {
-                        Text(trf("Downloading original file for: {name}", "name" to state.hashedName), textAlign = TextAlign.Center)
-                        Spacer(modifier = Modifier.height(16.dp))
+                        if (state.hashedName.isNotEmpty()) {
+                            Text(trf("Downloading original file for: {name}", "name" to state.hashedName), textAlign = TextAlign.Center)
+                            Spacer(modifier = Modifier.height(16.dp))
+                        }
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(state.progressMessage, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
