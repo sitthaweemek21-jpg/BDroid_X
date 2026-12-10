@@ -23,6 +23,8 @@ import com.example.bd2modmanager.data.repository.ModRepository
 import com.example.bd2modmanager.data.repository.PortraitCatalog
 import com.example.bd2modmanager.service.ModdingService
 import com.example.bd2modmanager.service.ShizukuManager
+import com.example.bd2modmanager.utils.FileOps
+import com.example.bd2modmanager.utils.GamePaths
 import com.example.bd2modmanager.utils.ModEntryUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -424,6 +426,13 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
             var chosenRepoPath: String? = null
             var chosenRepackedFile: File? = null
+            var chosenOriginal: File? = null
+
+            // With Shizuku, stage the repack on the same volume as the game so it can be
+            // renamed into UnityCache/Shared instead of copied twice through Download/Shared.
+            val externalFiles = context.getExternalFilesDir(null)
+            val directInstall = externalFiles != null && ShizukuManager.isAvailable()
+            val repackRoot = if (directInstall) GamePaths.stagingDir(externalFiles!!) else File(context.cacheDir, "repacked")
             var bestUnmatchedCount = Int.MAX_VALUE
             var lastMessage: String? = null
             val candidateErrors = mutableListOf<String>()
@@ -448,7 +457,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 val relativePath = originalDataCache.relativeTo(bundleCacheDir)
 
                 updateJobStatus(hashedName, JobStatus.Installing(tr("Waiting to repack...")))
-                val repackedFile = File(context.cacheDir, "repacked/${relativePath.path}")
+                val repackedFile = File(repackRoot, relativePath.path)
                 if (repackedFile.exists()) repackedFile.delete()
                 repackedFile.parentFile?.mkdirs()
                 repackedFiles.add(repackedFile)
@@ -468,12 +477,14 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                     if (unmatched.isEmpty()) {
                         chosenRepoPath = relativePath.path
                         chosenRepackedFile = repackedFile
+                        chosenOriginal = originalDataCache
                         break
                     }
                     if (unmatched.size < bestUnmatchedCount) {
                         bestUnmatchedCount = unmatched.size
                         chosenRepoPath = relativePath.path
                         chosenRepackedFile = repackedFile
+                        chosenOriginal = originalDataCache
                     }
                 } else {
                     candidateErrors.add("$candidate: $repackMessage")
@@ -494,6 +505,19 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             val warningMessage = if (bestUnmatchedCount != Int.MAX_VALUE && bestUnmatchedCount > 0) {
                 trf("Finished with warning: {count} file(s) did not match this bundle.", "count" to bestUnmatchedCount)
             } else null
+
+            if (directInstall) {
+                // Keep the untouched original so uninstall can restore it without the network.
+                chosenOriginal?.let { original -> backupOriginal(externalFiles!!, original, repoPath) }
+
+                updateJobStatus(hashedName, JobStatus.Installing(tr("Moving into game...")))
+                val (moved, moveError) = ShizukuManager.moveIntoGame(repackedOutput, repoPath)
+                if (moved) {
+                    updateJobStatus(hashedName, JobStatus.Finished(repoPath, warning = warningMessage, movedDirectly = true))
+                    return
+                }
+                Log.w("MainViewModel", "Direct move failed, falling back to Downloads: $moveError")
+            }
 
             val publicUri = saveFileToDownloads(context, repackedOutput, repoPath, "Shared")
 
@@ -519,6 +543,21 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         }
     }
 
+    /** Copies the original bundle to backups/<repoPath> once; never overwrites an existing backup. */
+    private fun backupOriginal(externalFiles: File, original: File, repoPath: String) {
+        try {
+            val backupRoot = GamePaths.backupDir(externalFiles)
+            val backup = GamePaths.resolveUnderRoot(backupRoot, repoPath) ?: return
+            if (!FileOps.backupIsUsable(backup) && FileOps.backupIsUsable(original)) {
+                FileOps.copyFile(original, backup)
+            }
+            if (backup.exists()) backup.setLastModified(System.currentTimeMillis())
+            FileOps.pruneOldest(backupRoot, GamePaths.BACKUP_MAX_BYTES, keep = backup)
+        } catch (e: Exception) {
+            Log.w("MainViewModel", "Backup of original bundle failed: ${e.message}")
+        }
+    }
+
     private fun summarizeResults() {
         val finishedJobs = _installJobs.value
         val successfulJobs = finishedJobs.filter { it.status is JobStatus.Finished }
@@ -535,7 +574,8 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
         val shizukuAvailable = ShizukuManager.isRunning()
 
-        val command = if (successfulJobs.isNotEmpty()) {
+        val needsManualMove = successfulJobs.any { (it.status as JobStatus.Finished).movedDirectly.not() }
+        val command = if (needsManualMove) {
             "mv -f /storage/emulated/0/Download/Shared /storage/emulated/0/Android/data/com.neowizgames.game.browndust2/files/UnityCache/"
         } else null
 
@@ -586,6 +626,16 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         if (_uninstallState.value !is UninstallState.Idle) return
 
         viewModelScope.launch {
+            // Fast paths (Shizuku): restore the local backup, or delete and let the game re-fetch.
+            if (ShizukuManager.isAvailable()) {
+                _uninstallState.value = UninstallState.Downloading(hashedName, tr("Restoring original file..."))
+                val fast = withContext(Dispatchers.IO) { fastUninstall(context, hashedName) }
+                if (fast != null) {
+                    _uninstallState.value = UninstallState.Restored(fast)
+                    return@launch
+                }
+            }
+
             _uninstallState.value = UninstallState.Downloading(hashedName, tr("Starting download..."))
             val bundleCacheDir = File(context.cacheDir, "bundle_cache").apply { mkdirs() }
             val (success, messageOrPath) = withContext(Dispatchers.IO) {
@@ -615,6 +665,24 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 _uninstallState.value = UninstallState.Failed(messageOrPath)
             }
         }
+    }
+
+    /** Returns a user message on success, or null so the caller falls back to the download flow. */
+    private suspend fun fastUninstall(context: Context, hashedName: String): String? {
+        // Remove every cached version of this bundle first so no modded copy is left behind.
+        val (deleted, deleteError) = ShizukuManager.deleteFromGame(hashedName)
+        if (!deleted) {
+            Log.w("MainViewModel", "Fast uninstall delete failed: $deleteError")
+            return null
+        }
+        val externalFiles = context.getExternalFilesDir(null)
+        val backup = externalFiles?.let { GamePaths.findBackup(GamePaths.backupDir(it), hashedName) }
+        if (backup != null) {
+            val (restored, restoreError) = ShizukuManager.copyIntoGame(backup.first, backup.second)
+            if (restored) return tr("Original restored from local backup.")
+            Log.w("MainViewModel", "Backup restore failed: $restoreError")
+        }
+        return tr("Mod removed. The game will download the original file when needed.")
     }
 
     fun resetUninstallState() {
