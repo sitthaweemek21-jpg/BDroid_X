@@ -160,5 +160,12 @@
   "Installed directly into the game.": "ติดตั้งเข้าเกมโดยตรงแล้ว",
   "Restoring original file...": "กำลังคืนไฟล์ต้นฉบับ...",
   "Original restored from local backup.": "คืนไฟล์ต้นฉบับจากไฟล์สำรองในเครื่องแล้ว",
-  "Mod removed. The game will download the original file when needed.": "ลบ mod แล้ว เกมจะโหลดไฟล์ต้นฉบับเองเมื่อต้องใช้"
+  "Mod removed. The game will download the original file when needed.": "ลบ mod แล้ว เกมจะโหลดไฟล์ต้นฉบับเองเมื่อต้องใช้",
+  "Uninstall All Mods": "ถอน mod ทั้งหมด",
+  "Restore the original file for every bundle this app has modded?\n\nOriginals are restored from local backups when available; otherwise the game downloads them again. Requires Shizuku.": "กู้คืนไฟล์ต้นฉบับของทุก bundle ที่แอปนี้เคยลง mod?\n\nถ้ามีไฟล์สำรองในเครื่องจะกู้คืนจากไฟล์สำรอง ถ้าไม่มีเกมจะโหลดไฟล์ต้นฉบับเอง (ต้องใช้ Shizuku)",
+  "Uninstall all needs Shizuku to be running and allowed.": "การถอนทั้งหมดต้องเปิดและอนุญาต Shizuku ก่อน",
+  "No installed mods were found to remove.": "ไม่พบ mod ที่ติดตั้งไว้ให้ถอน",
+  "Restoring {current}/{total}...": "กำลังกู้คืน {current}/{total}...",
+  "Done: {restored} restored from backup, {removed} removed (the game will download them again).": "เสร็จแล้ว: กู้จากไฟล์สำรอง {restored} รายการ, ลบ {removed} รายการ (เกมจะโหลดใหม่เอง)",
+  "Done: {restored} restored, {removed} removed, {failed} failed. Try again or use the single restore button.": "เสร็จแล้ว: กู้คืน {restored}, ลบ {removed}, ไม่สำเร็จ {failed} ลองอีกครั้งหรือใช้ปุ่มกู้คืนรายตัว"
 }
