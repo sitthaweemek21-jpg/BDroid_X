@@ -1,6 +1,7 @@
 package com.example.bd2modmanager.ui.dialogs
 
 import com.example.bd2modmanager.i18n.tr
+import com.example.bd2modmanager.i18n.trf
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,31 +65,31 @@ fun UnpackDialog(
                     is UnpackState.Idle -> {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             SelectionRow(
-                                label = "Input File:",
-                                value = inputFile?.lastPathSegment ?: "Not selected",
+                                label = tr("Input File:"),
+                                value = inputFile?.lastPathSegment ?: tr("Not selected"),
                                 onClick = { filePickerLauncher.launch(arrayOf("*/*")) }
                             )
-                            Text("Output will be saved to Download/outputs/", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(tr("Output will be saved to Download/outputs/"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     is UnpackState.Unpacking -> {
-                        Text("Unpacking in progress...", style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Unpacking in progress..."), style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.height(16.dp))
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         Spacer(Modifier.height(16.dp))
                         Text(state.progressMessage, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodySmall)
                     }
                     is UnpackState.Finished -> {
-                        Icon(Icons.Default.CheckCircle, contentDescription = "Success", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
+                        Icon(Icons.Default.CheckCircle, contentDescription = tr("Success"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
                         Spacer(Modifier.height(16.dp))
-                        Text("Success!", style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Success!"), style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.height(8.dp))
                         Text(state.message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
                     }
                     is UnpackState.Failed -> {
-                        Icon(Icons.Default.Error, contentDescription = "Failed", tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(48.dp))
+                        Icon(Icons.Default.Error, contentDescription = tr("Failed"), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(48.dp))
                         Spacer(Modifier.height(16.dp))
-                        Text("Operation Failed", style = MaterialTheme.typography.titleMedium)
+                        Text(tr("Operation Failed"), style = MaterialTheme.typography.titleMedium)
                         Spacer(Modifier.height(8.dp))
                         Text(state.error, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                     }
@@ -101,7 +102,7 @@ fun UnpackDialog(
                     onClick = onInitiateUnpack,
                     enabled = inputFile != null
                 ) {
-                    Text("Unpack")
+                    Text(tr("Unpack"))
                 }
             }
         },
@@ -111,7 +112,7 @@ fun UnpackDialog(
                     onResetState()
                     onDismiss()
                 }) {
-                    Text("Close")
+                    Text(tr("Close"))
                 }
             }
         }
@@ -135,7 +136,7 @@ fun ParallelInstallDialog(
             .fillMaxHeight(0.8f)
             .fillMaxWidth(0.95f),
         title = {
-            Text(if (finalResult == null) "Processing Mods" else "Batch Repack Complete")
+            Text(tr(if (finalResult == null) "Processing Mods" else "Batch Repack Complete"))
         },
         text = {
             Column(modifier = Modifier.fillMaxSize()) {
@@ -151,14 +152,14 @@ fun ParallelInstallDialog(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             modifier = Modifier.verticalScroll(rememberScrollState())
                         ) {
-                            Text("Summary: ${finalResult.successfulJobs} succeeded, ${finalResult.failedJobs} failed.", style = MaterialTheme.typography.titleMedium)
+                            Text(trf("Summary: {succeeded} succeeded, {failed} failed.", "succeeded" to finalResult.successfulJobs, "failed" to finalResult.failedJobs), style = MaterialTheme.typography.titleMedium)
                             
                             // 顯示總耗時
                             if (finalResult.elapsedTimeMs > 0) {
                                 val elapsedSeconds = finalResult.elapsedTimeMs / 1000.0
                                 Spacer(Modifier.height(8.dp))
                                 Text(
-                                    text = String.format("Total time: %.1f seconds", elapsedSeconds),
+                                    text = trf("Total time: {seconds} seconds", "seconds" to String.format("%.1f", elapsedSeconds)),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -169,17 +170,17 @@ fun ParallelInstallDialog(
                                 
                                 when (moveState) {
                                     is MoveState.Success -> {
-                                        Icon(Icons.Default.CheckCircle, contentDescription = "Success", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(36.dp))
+                                        Icon(Icons.Default.CheckCircle, contentDescription = tr("Success"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(36.dp))
                                         Spacer(Modifier.height(8.dp))
                                         Text(moveState.message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
                                     }
                                     is MoveState.Failed -> {
-                                        Icon(Icons.Default.Error, contentDescription = "Failed", tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp))
+                                        Icon(Icons.Default.Error, contentDescription = tr("Failed"), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp))
                                         Spacer(Modifier.height(8.dp))
                                         Text(moveState.error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
                                         Spacer(Modifier.height(8.dp))
                                         // Fallback to manual command
-                                        Text("You can also run this command manually:", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                                        Text(tr("You can also run this command manually:"), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                                         Spacer(Modifier.height(4.dp))
                                         SelectionContainer {
                                             Text(
@@ -193,7 +194,7 @@ fun ParallelInstallDialog(
                                         }
                                     }
                                     is MoveState.Moving -> {
-                                        Text("Moving files to game directory...", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                                        Text(tr("Moving files to game directory..."), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                                         Spacer(Modifier.height(8.dp))
                                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                                     }
@@ -202,23 +203,23 @@ fun ParallelInstallDialog(
                                             Button(onClick = onMoveToGame) {
                                                 Icon(Icons.Default.DriveFileMove, contentDescription = null, modifier = Modifier.size(18.dp))
                                                 Spacer(Modifier.width(8.dp))
-                                                Text("Move to Game Directory")
+                                                Text(tr("Move to Game Directory"))
                                             }
                                             Spacer(Modifier.height(8.dp))
-                                            Text("Or run this command manually in a root shell:", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                                            Text(tr("Or run this command manually in a root shell:"), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                                         } else {
-                                            Text("Run this command in a root shell to move all files:", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                                            Text(tr("Run this command in a root shell to move all files:"), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                                         }
                                         Spacer(Modifier.height(8.dp))
                                         Button(
                                             onClick = {
                                                 clipboardManager.setText(AnnotatedString(it))
-                                                Toast.makeText(context, "Command copied!", Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, tr("Command copied!"), Toast.LENGTH_SHORT).show()
                                             }
                                         ) {
                                             Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                                             Spacer(Modifier.width(8.dp))
-                                            Text("Copy Command")
+                                            Text(tr("Copy Command"))
                                         }
                                         Spacer(Modifier.height(8.dp))
                                         SelectionContainer {
@@ -239,7 +240,7 @@ fun ParallelInstallDialog(
                             if (finalResult.failedJobDetails.isNotEmpty()) {
                                 Spacer(Modifier.height(16.dp))
                                 Text(
-                                    "Failed Groups:",
+                                    tr("Failed Groups:"),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.error
                                 )
@@ -252,12 +253,12 @@ fun ParallelInstallDialog(
                                             .background(MaterialTheme.colorScheme.errorContainer, RoundedCornerShape(8.dp))
                                             .clickable {
                                                 clipboardManager.setText(AnnotatedString(failedJob.error))
-                                                Toast.makeText(context, "Error log copied!", Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, tr("Error log copied!"), Toast.LENGTH_SHORT).show()
                                             }
                                             .padding(12.dp)
                                     ) {
                                         Text(
-                                            text = "Group: ${failedJob.hashedName.take(16)}...",
+                                            text = trf("Group: {name}...", "name" to failedJob.hashedName.take(16)),
                                             style = MaterialTheme.typography.bodyMedium,
                                             color = MaterialTheme.colorScheme.onErrorContainer
                                         )
@@ -304,11 +305,11 @@ fun UninstallConfirmationDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Default.Warning, contentDescription = "Warning") },
-        title = { Text("Confirm Restore") },
+        icon = { Icon(Icons.Default.Warning, contentDescription = tr("Warning")) },
+        title = { Text(tr("Confirm Restore")) },
         text = {
             Text(
-                "Are you sure you want to restore the original file for this group?\n\nTarget: ${targetHash}",
+                trf("Are you sure you want to restore the original file for this group?\n\nTarget: {target}", "target" to targetHash),
                 textAlign = TextAlign.Center
             )
         },
@@ -317,7 +318,7 @@ fun UninstallConfirmationDialog(
                 onClick = { onConfirm(targetHash) },
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
             ) {
-                Text("Confirm")
+                Text(tr("Confirm"))
             }
         },
         dismissButton = {
@@ -348,17 +349,17 @@ fun UninstallDialog(
         },
         icon = {
             when (state) {
-                is UninstallState.Downloading -> Icon(Icons.Default.Download, contentDescription = "Downloading")
-                is UninstallState.Finished -> Icon(Icons.Default.CheckCircle, contentDescription = "Success")
-                is UninstallState.Failed -> Icon(Icons.Default.Error, contentDescription = "Failed")
+                is UninstallState.Downloading -> Icon(Icons.Default.Download, contentDescription = tr("Downloading"))
+                is UninstallState.Finished -> Icon(Icons.Default.CheckCircle, contentDescription = tr("Success"))
+                is UninstallState.Failed -> Icon(Icons.Default.Error, contentDescription = tr("Failed"))
                 else -> {}
             }
         },
         title = {
             val text = when (state) {
-                is UninstallState.Downloading -> "Restoring Original File..."
-                is UninstallState.Finished -> "Restore Successful!"
-                is UninstallState.Failed -> "Restore Failed"
+                is UninstallState.Downloading -> tr("Restoring Original File...")
+                is UninstallState.Finished -> tr("Restore Successful!")
+                is UninstallState.Failed -> tr("Restore Failed")
                 else -> ""
             }
             Text(text)
@@ -370,28 +371,28 @@ fun UninstallDialog(
             ) {
                 when (state) {
                     is UninstallState.Downloading -> {
-                        Text("Downloading original file for: ${state.hashedName}", textAlign = TextAlign.Center)
+                        Text(trf("Downloading original file for: {name}", "name" to state.hashedName), textAlign = TextAlign.Center)
                         Spacer(modifier = Modifier.height(16.dp))
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(state.progressMessage, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                     }
                     is UninstallState.Finished -> {
-                        Text("Original file saved to your Downloads folder.", textAlign = TextAlign.Center)
+                        Text(tr("Original file saved to your Downloads folder."), textAlign = TextAlign.Center)
                         Spacer(Modifier.height(16.dp))
                         
                         when (moveState) {
                             is MoveState.Success -> {
-                                Icon(Icons.Default.CheckCircle, contentDescription = "Success", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(36.dp))
+                                Icon(Icons.Default.CheckCircle, contentDescription = tr("Success"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(36.dp))
                                 Spacer(Modifier.height(8.dp))
                                 Text(moveState.message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
                             }
                             is MoveState.Failed -> {
-                                Icon(Icons.Default.Error, contentDescription = "Failed", tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp))
+                                Icon(Icons.Default.Error, contentDescription = tr("Failed"), tint = MaterialTheme.colorScheme.error, modifier = Modifier.size(36.dp))
                                 Spacer(Modifier.height(8.dp))
                                 Text(moveState.error, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
                                 Spacer(Modifier.height(8.dp))
-                                Text("You can also run this command manually:", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                                Text(tr("You can also run this command manually:"), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                                 Spacer(Modifier.height(4.dp))
                                 SelectionContainer {
                                     Text(
@@ -406,7 +407,7 @@ fun UninstallDialog(
                                 }
                             }
                             is MoveState.Moving -> {
-                                Text("Moving files to game directory...", style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
+                                Text(tr("Moving files to game directory..."), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
                                 Spacer(Modifier.height(8.dp))
                                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                             }
@@ -415,23 +416,23 @@ fun UninstallDialog(
                                     Button(onClick = onMoveToGame) {
                                         Icon(Icons.Default.DriveFileMove, contentDescription = null, modifier = Modifier.size(18.dp))
                                         Spacer(Modifier.width(8.dp))
-                                        Text("Move to Game Directory")
+                                        Text(tr("Move to Game Directory"))
                                     }
                                     Spacer(Modifier.height(8.dp))
-                                    Text("Or run this command manually in a root shell:", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                                    Text(tr("Or run this command manually in a root shell:"), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                                 } else {
-                                    Text("For advanced users, run this command in a root shell to move the file:", style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
+                                    Text(tr("For advanced users, run this command in a root shell to move the file:"), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                                 }
                                 Spacer(Modifier.height(8.dp))
                                 Button(
                                     onClick = {
                                         clipboardManager.setText(AnnotatedString(state.command))
-                                        Toast.makeText(context, "Command copied!", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, tr("Command copied!"), Toast.LENGTH_SHORT).show()
                                     }
                                 ) {
                                     Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.width(8.dp))
-                                    Text("Copy Command")
+                                    Text(tr("Copy Command"))
                                 }
                                 Spacer(Modifier.height(8.dp))
                                 SelectionContainer {
@@ -476,17 +477,17 @@ fun MergeSpineDialog(state: MergeState, onDismiss: () -> Unit) {
         },
         icon = {
             when (state) {
-                is MergeState.Merging -> Icon(Icons.Default.Merge, contentDescription = "Merging")
-                is MergeState.Finished -> Icon(Icons.Default.CheckCircle, contentDescription = "Success")
-                is MergeState.Failed -> Icon(Icons.Default.Error, contentDescription = "Failed")
+                is MergeState.Merging -> Icon(Icons.Default.Merge, contentDescription = tr("Merging"))
+                is MergeState.Finished -> Icon(Icons.Default.CheckCircle, contentDescription = tr("Success"))
+                is MergeState.Failed -> Icon(Icons.Default.Error, contentDescription = tr("Failed"))
                 else -> {}
             }
         },
         title = {
             val text = when (state) {
-                is MergeState.Merging -> "Merging Spine Assets..."
-                is MergeState.Finished -> "Merge Successful!"
-                is MergeState.Failed -> "Merge Failed"
+                is MergeState.Merging -> tr("Merging Spine Assets...")
+                is MergeState.Finished -> tr("Merge Successful!")
+                is MergeState.Failed -> tr("Merge Failed")
                 else -> ""
             }
             Text(text)
@@ -498,14 +499,14 @@ fun MergeSpineDialog(state: MergeState, onDismiss: () -> Unit) {
             ) {
                 when (state) {
                     is MergeState.Merging -> {
-                        Text("Merging spine assets...", textAlign = TextAlign.Center)
+                        Text(tr("Merging spine assets..."), textAlign = TextAlign.Center)
                         Spacer(modifier = Modifier.height(16.dp))
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(state.progressMessage, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                     }
                     is MergeState.Finished -> {
-                        Icon(Icons.Default.CheckCircle, contentDescription = "Success", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
+                        Icon(Icons.Default.CheckCircle, contentDescription = tr("Success"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(48.dp))
                         Spacer(modifier = Modifier.height(16.dp))
                         Text(state.message, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
                     }
