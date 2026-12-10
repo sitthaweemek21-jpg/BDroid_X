@@ -25,6 +25,7 @@ import com.example.bd2modmanager.service.ModdingService
 import com.example.bd2modmanager.service.ShizukuManager
 import com.example.bd2modmanager.utils.FileOps
 import com.example.bd2modmanager.utils.GamePaths
+import com.example.bd2modmanager.utils.InstalledBundles
 import com.example.bd2modmanager.utils.ModEntryUtils
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -513,6 +514,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
                 updateJobStatus(hashedName, JobStatus.Installing(tr("Moving into game...")))
                 val (moved, moveError) = ShizukuManager.moveIntoGame(repackedOutput, repoPath)
                 if (moved) {
+                    InstalledBundles.add(externalFiles!!, repoPath)
                     updateJobStatus(hashedName, JobStatus.Finished(repoPath, warning = warningMessage, movedDirectly = true))
                     return
                 }
@@ -522,6 +524,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             val publicUri = saveFileToDownloads(context, repackedOutput, repoPath, "Shared")
 
             if (publicUri != null) {
+                externalFiles?.let { InstalledBundles.add(it, repoPath) }
                 updateJobStatus(hashedName, JobStatus.Finished(repoPath, warning = warningMessage))
             } else {
                 throw Exception(tr("Failed to save file to Downloads folder."))
@@ -667,6 +670,62 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         }
     }
 
+    /**
+     * Restores every bundle this app has modded: delete the game's copy, then copy the local
+     * backup back when there is one (otherwise the game re-downloads the original itself).
+     * Needs Shizuku; there is no network step.
+     */
+    fun initiateUninstallAll(context: Context) {
+        _moveState.value = MoveState.Idle
+        if (_uninstallState.value !is UninstallState.Idle) return
+
+        viewModelScope.launch {
+            val externalFiles = context.getExternalFilesDir(null)
+            if (externalFiles == null || !ShizukuManager.isAvailable()) {
+                _uninstallState.value = UninstallState.Failed(tr("Uninstall all needs Shizuku to be running and allowed."))
+                return@launch
+            }
+            _uninstallState.value = UninstallState.Downloading("", tr("Restoring original file..."))
+
+            val result = withContext(Dispatchers.IO) {
+                val bundles = InstalledBundles.all(externalFiles).sorted()
+                if (bundles.isEmpty()) return@withContext UninstallState.Failed(tr("No installed mods were found to remove."))
+
+                val backupRoot = GamePaths.backupDir(externalFiles)
+                var restored = 0
+                var removed = 0
+                val failed = mutableListOf<String>()
+                for ((index, bundle) in bundles.withIndex()) {
+                    _uninstallState.value = UninstallState.Downloading(
+                        "", trf("Restoring {current}/{total}...", "current" to index + 1, "total" to bundles.size)
+                    )
+                    val (deleted, deleteError) = ShizukuManager.deleteFromGame(bundle)
+                    if (!deleted) {
+                        Log.w("MainViewModel", "Uninstall all: delete failed for $bundle: $deleteError")
+                        failed.add(bundle)
+                        continue
+                    }
+                    val backup = GamePaths.findBackup(backupRoot, bundle)
+                    if (backup != null && ShizukuManager.copyIntoGame(backup.first, backup.second).first) restored++ else removed++
+                    InstalledBundles.remove(externalFiles, bundle)
+                }
+
+                if (failed.isEmpty()) {
+                    UninstallState.Restored(
+                        trf("Done: {restored} restored from backup, {removed} removed (the game will download them again).",
+                            "restored" to restored, "removed" to removed)
+                    )
+                } else {
+                    UninstallState.Failed(
+                        trf("Done: {restored} restored, {removed} removed, {failed} failed. Try again or use the single restore button.",
+                            "restored" to restored, "removed" to removed, "failed" to failed.size)
+                    )
+                }
+            }
+            _uninstallState.value = result
+        }
+    }
+
     /** Returns a user message on success, or null so the caller falls back to the download flow. */
     private suspend fun fastUninstall(context: Context, hashedName: String): String? {
         // Remove every cached version of this bundle first so no modded copy is left behind.
@@ -676,6 +735,7 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
             return null
         }
         val externalFiles = context.getExternalFilesDir(null)
+        externalFiles?.let { InstalledBundles.remove(it, hashedName) }
         val backup = externalFiles?.let { GamePaths.findBackup(GamePaths.backupDir(it), hashedName) }
         if (backup != null) {
             val (restored, restoreError) = ShizukuManager.copyIntoGame(backup.first, backup.second)
