@@ -3,6 +3,7 @@ package com.example.bd2modmanager.service
 import android.content.Context
 import android.util.Log
 import com.example.bd2modmanager.IFileService
+import com.example.bd2modmanager.utils.FileOps
 import java.io.File
 
 class ShizukuFileService(context: Context? = null) : IFileService.Stub() {
@@ -28,16 +29,43 @@ class ShizukuFileService(context: Context? = null) : IFileService.Stub() {
                 copyDirRecursive(file, target)
             } else {
                 try {
-                    file.inputStream().use { input ->
-                        target.outputStream().use { output ->
-                            input.copyTo(output)
-                        }
-                    }
+                    FileOps.copyFile(file, target)
                 } catch (e: Exception) {
                     Log.e("ShizukuFileService", "Failed to copy individual file: ${file.absolutePath} to ${target.absolutePath}", e)
                     throw e
                 }
             }
+        }
+    }
+
+    override fun movePath(sourcePath: String, destPath: String): Boolean {
+        return try {
+            val ok = FileOps.moveWithFallback(File(sourcePath), File(destPath))
+            if (!ok) Log.e("ShizukuFileService", "movePath failed: $sourcePath -> $destPath")
+            ok
+        } catch (e: Exception) {
+            Log.e("ShizukuFileService", "movePath error: $sourcePath -> $destPath", e)
+            false
+        }
+    }
+
+    override fun copyPath(sourcePath: String, destPath: String): Boolean {
+        return try {
+            FileOps.copyFile(File(sourcePath), File(destPath))
+            true
+        } catch (e: Exception) {
+            Log.e("ShizukuFileService", "copyPath error: $sourcePath -> $destPath", e)
+            false
+        }
+    }
+
+    override fun deletePath(path: String): Boolean {
+        return try {
+            val f = File(path)
+            !f.exists() || f.deleteRecursively()
+        } catch (e: Exception) {
+            Log.e("ShizukuFileService", "deletePath error: $path", e)
+            false
         }
     }
 

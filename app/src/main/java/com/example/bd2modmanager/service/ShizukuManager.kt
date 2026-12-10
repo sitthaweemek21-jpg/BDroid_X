@@ -16,6 +16,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import rikka.shizuku.Shizuku
 import android.util.Log
 import java.io.File
+import com.example.bd2modmanager.utils.GamePaths
 
 object ShizukuManager {
 
@@ -37,7 +38,7 @@ object ShizukuManager {
         .processNameSuffix("file_service")
         .debuggable(android.os.Build.VERSION.SDK_INT <= android.os.Build.VERSION_CODES.R)
         .tag("file_service")
-        .version(1)
+        .version(2)
 
     private val serviceConnection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, service: IBinder?) {
@@ -133,21 +134,33 @@ object ShizukuManager {
      * 將 Download/Shared 目錄搬移到遊戲的 UnityCache 目錄
      * @return Pair<成功, 錯誤訊息>
      */
+    /**
+     * Shared readiness check: Shizuku running, permission granted, service bound.
+     * @return the service, or null plus a user-facing error.
+     */
+    private suspend fun readyService(): Pair<IFileService?, String?> {
+        if (!isRunning()) {
+            return Pair(null, tr("Shizuku is not running. Please start Shizuku first."))
+        }
+        if (!hasPermission()) {
+            withContext(Dispatchers.Main) {
+                requestPermission(1001)
+            }
+            return Pair(null, tr("Shizuku permission requested. Please grant permission and try again."))
+        }
+        val service = ensureServiceBound()
+            ?: return Pair(null, tr("Failed to connect to Shizuku file service."))
+        return Pair(service, null)
+    }
+
+    /**
+     * 將 Download/Shared 目錄搬移到遊戲的 UnityCache 目錄
+     * @return Pair<成功, 錯誤訊息>
+     */
     suspend fun moveDownloadToGame(): Pair<Boolean, String> = withContext(Dispatchers.IO) {
         try {
-            if (!isRunning()) {
-                return@withContext Pair(false, tr("Shizuku is not running. Please start Shizuku first."))
-            }
-
-            if (!hasPermission()) {
-                withContext(Dispatchers.Main) {
-                    requestPermission(1001)
-                }
-                return@withContext Pair(false, tr("Shizuku permission requested. Please grant permission and try again."))
-            }
-
-            val service = ensureServiceBound()
-                ?: return@withContext Pair(false, tr("Failed to connect to Shizuku file service."))
+            val (service, error) = readyService()
+            if (service == null) return@withContext Pair(false, error ?: "")
 
             val sourceDir = java.io.File(DOWNLOAD_SHARED_PATH)
             if (!sourceDir.exists() || !sourceDir.isDirectory) {
@@ -167,6 +180,41 @@ object ShizukuManager {
             }
         } catch (e: Exception) {
             Log.e("ShizukuManager", "Error during Shizuku file operation", e)
+            Pair(false, trf("Error: {detail}", "detail" to e.message))
+        }
+    }
+
+    private fun gameTarget(relativePath: String): File? =
+        GamePaths.resolveUnderRoot(File(GamePaths.GAME_SHARED_ROOT), relativePath)
+
+    /** Moves [src] (on the same volume) to UnityCache/Shared/[relativePath]. Rename first, copy fallback. */
+    suspend fun moveIntoGame(src: File, relativePath: String): Pair<Boolean, String> =
+        gameOp(relativePath) { service, target -> service.movePath(src.absolutePath, target.absolutePath) }
+
+    /** Copies [src] to UnityCache/Shared/[relativePath]; [src] is kept (used for restoring backups). */
+    suspend fun copyIntoGame(src: File, relativePath: String): Pair<Boolean, String> =
+        gameOp(relativePath) { service, target -> service.copyPath(src.absolutePath, target.absolutePath) }
+
+    /** Deletes the bundle folder (parent of "__data") for [relativePath] in UnityCache/Shared. */
+    suspend fun deleteFromGame(relativePath: String): Pair<Boolean, String> =
+        gameOp(relativePath) { service, target ->
+            val folder = if (target.name == "__data") target.parentFile ?: target else target
+            service.deletePath(folder.absolutePath)
+        }
+
+    private suspend fun gameOp(
+        relativePath: String,
+        op: (IFileService, File) -> Boolean
+    ): Pair<Boolean, String> = withContext(Dispatchers.IO) {
+        try {
+            val target = gameTarget(relativePath)
+                ?: return@withContext Pair(false, tr("Invalid bundle path."))
+            val (service, error) = readyService()
+            if (service == null) return@withContext Pair(false, error ?: "")
+            if (op(service, target)) Pair(true, "")
+            else Pair(false, tr("Failed to copy files to game directory."))
+        } catch (e: Exception) {
+            Log.e("ShizukuManager", "Shizuku game file operation failed", e)
             Pair(false, trf("Error: {detail}", "detail" to e.message))
         }
     }
