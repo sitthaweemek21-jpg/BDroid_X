@@ -51,6 +51,7 @@ fun ModScreen(
     viewModel: MainViewModel,
     onSelectModSource: () -> Unit,
     onUninstallRequest: (String) -> Unit,
+    onUninstallAllRequest: () -> Unit,
     onUnpackRequest: () -> Unit,
     onMergeRequest: () -> Unit
 ) {
@@ -131,6 +132,15 @@ fun ModScreen(
                         icon = { Icon(Icons.Default.Merge, contentDescription = tr("Merge")) },
                         text = { Text(tr("Merge Spine")) }
                     )
+                }
+                AnimatedVisibility(visible = modSourceDirectoryUri != null && selectedMods.isEmpty()) {
+                    FloatingActionButton(
+                        onClick = onUninstallAllRequest,
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer
+                    ) {
+                        Icon(Icons.Default.DeleteSweep, contentDescription = tr("Uninstall All Mods"))
+                    }
                 }
                 AnimatedVisibility(visible = modSourceDirectoryUri != null && selectedMods.isEmpty()) {
                     FloatingActionButton(
