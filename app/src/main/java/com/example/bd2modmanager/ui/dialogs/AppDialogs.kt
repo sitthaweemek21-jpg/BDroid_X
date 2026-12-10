@@ -165,6 +165,10 @@ fun ParallelInstallDialog(
                                 )
                             }
                             
+                            if (finalResult.command == null && finalResult.successfulJobs > 0) {
+                                Spacer(Modifier.height(16.dp))
+                                Text(tr("Installed directly into the game."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
+                            }
                             finalResult.command?.let {
                                 Spacer(Modifier.height(16.dp))
                                 
@@ -350,7 +354,7 @@ fun UninstallDialog(
         icon = {
             when (state) {
                 is UninstallState.Downloading -> Icon(Icons.Default.Download, contentDescription = tr("Downloading"))
-                is UninstallState.Finished -> Icon(Icons.Default.CheckCircle, contentDescription = tr("Success"))
+                is UninstallState.Finished, is UninstallState.Restored -> Icon(Icons.Default.CheckCircle, contentDescription = tr("Success"))
                 is UninstallState.Failed -> Icon(Icons.Default.Error, contentDescription = tr("Failed"))
                 else -> {}
             }
@@ -358,7 +362,7 @@ fun UninstallDialog(
         title = {
             val text = when (state) {
                 is UninstallState.Downloading -> tr("Restoring Original File...")
-                is UninstallState.Finished -> tr("Restore Successful!")
+                is UninstallState.Finished, is UninstallState.Restored -> tr("Restore Successful!")
                 is UninstallState.Failed -> tr("Restore Failed")
                 else -> ""
             }
@@ -450,6 +454,7 @@ fun UninstallDialog(
                         }
                     }
                     is UninstallState.Failed -> Text(state.error, textAlign = TextAlign.Center)
+                    is UninstallState.Restored -> Text(state.message, textAlign = TextAlign.Center)
                     else -> {}
                 }
             }
