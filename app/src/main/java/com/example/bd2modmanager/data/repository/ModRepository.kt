@@ -222,7 +222,11 @@ class ModRepository(
                             val fallbackType = inferFallbackType(resolvedFamilyKey, candidate.modDetails.fileNames)
                             val fallbackLabel = (resolvedFamilyKey ?: candidate.modDetails.fileId)?.uppercase()
                             displayCharacter = fallbackLabel ?: "Other"
-                            displayCostume = if (fallbackLabel != null) "New / Unlisted" else "Other"
+                            displayCostume = when {
+                                fallbackLabel == null -> "Other"
+                                fallbackLabel.startsWith("NPC") -> "NPC"
+                                else -> "New / Unlisted"
+                            }
                             displayType = fallbackType
                         }
                     }

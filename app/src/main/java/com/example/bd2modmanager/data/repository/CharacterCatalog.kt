@@ -17,6 +17,9 @@ data class CatalogEntry(
     /** true = mod file id has no slot in catalog.json (new / unlisted costume) */
     val unlisted: Boolean = false
 ) {
+    /** NPC file ids ("npc000004") are never in catalog.json; they get their own category instead of "Unlisted". */
+    val isNpc: Boolean get() = id.startsWith("npc", ignoreCase = true)
+
     val hasIdle: Boolean get() = flags and 1 != 0
     val hasCutscene: Boolean get() = flags and 2 != 0
 
