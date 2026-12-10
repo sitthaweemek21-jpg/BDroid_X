@@ -12,7 +12,7 @@ object GamePaths {
         "/storage/emulated/0/Android/data/com.neowizgames.game.browndust2/files/UnityCache/Shared"
 
     /** Backups are capped so they never grow without limit. Oldest are pruned first. */
-    const val BACKUP_MAX_BYTES: Long = 1024L * 1024L * 1024L
+    const val BACKUP_MAX_BYTES: Long = 5L * 1024L * 1024L * 1024L
 
     fun stagingDir(externalFilesDir: File): File = File(externalFilesDir, "staging")
 
