@@ -60,6 +60,7 @@ class MainActivity : ComponentActivity() {
                     )
                 }
                 var uninstallConfirmationTarget by remember { mutableStateOf<String?>(null) }
+                var showUninstallAllConfirmation by remember { mutableStateOf(false) }
                 var showUnpackDialog by remember { mutableStateOf(false) }
 
                 val modSourceDirLauncher = rememberLauncherForActivityResult(
@@ -80,6 +81,7 @@ class MainActivity : ComponentActivity() {
                         viewModel = viewModel,
                         onSelectModSource = { modSourceDirLauncher.launch(Unit) },
                         onUninstallRequest = { hash -> uninstallConfirmationTarget = hash },
+                        onUninstallAllRequest = { showUninstallAllConfirmation = true },
                         onUnpackRequest = { showUnpackDialog = true },
                         onMergeRequest = { viewModel.initiateMerge(this) }
                     )
@@ -106,6 +108,15 @@ class MainActivity : ComponentActivity() {
                     moveState = moveState,
                     onMoveToGame = { viewModel.moveFilesToGame() },
                     onDismiss = { viewModel.resetUninstallState() }
+                )
+
+                UninstallAllConfirmationDialog(
+                    visible = showUninstallAllConfirmation,
+                    onConfirm = {
+                        showUninstallAllConfirmation = false
+                        viewModel.initiateUninstallAll(this)
+                    },
+                    onDismiss = { showUninstallAllConfirmation = false }
                 )
 
                 UninstallConfirmationDialog(
