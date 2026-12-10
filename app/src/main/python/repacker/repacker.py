@@ -391,7 +391,12 @@ def _merge_spine_assets(mod_dir_path, base_name, target_count, report_progress, 
     return None
 
 
-def compress_image_astc(image_bytes, width, height, block_x, block_y):
+def _astc_thread_count():
+    """Cores per texture: MAX_PARALLEL_TEXTURES textures compress at once, so split the cores."""
+    return max(1, (os.cpu_count() or 1) // MAX_PARALLEL_TEXTURES)
+
+
+def compress_image_astc(image_bytes, width, height, block_x, block_y, threads=None):
     astcenc = _load_astcenc_library()
     if not astcenc:
         return None, "libastcenc.so could not be loaded."
@@ -414,7 +419,7 @@ def compress_image_astc(image_bytes, width, height, block_x, block_y):
         return None, f"astcenc_config_init failed: {get_error_string(astcenc, status)}"
 
     context = c_void_p()
-    thread_count = os.cpu_count() or 1
+    thread_count = max(1, int(threads)) if threads else _astc_thread_count()
     status = astcenc.astcenc_context_alloc(byref(config), thread_count, byref(context))
     if status != ASTCENC_SUCCESS:
         return None, f"astcenc_context_alloc failed: {get_error_string(astcenc, status)}"
@@ -436,8 +441,26 @@ def compress_image_astc(image_bytes, width, height, block_x, block_y):
     buf_size = blocks_x * blocks_y * 16
     comp_buf = (c_ubyte * buf_size)()
 
-    status = astcenc.astcenc_compress_image(context, byref(image), byref(swizzle), comp_buf, buf_size, 0)
-    
+    # astcenc splits one image across thread_count workers only when that many
+    # threads call compress_image together, each with its own thread_index.
+    # ctypes releases the GIL during the call, so these threads run in parallel.
+    if thread_count == 1:
+        status = astcenc.astcenc_compress_image(context, byref(image), byref(swizzle), comp_buf, buf_size, 0)
+    else:
+        import threading
+        statuses = [ASTCENC_SUCCESS] * thread_count
+
+        def _run(index):
+            statuses[index] = astcenc.astcenc_compress_image(
+                context, byref(image), byref(swizzle), comp_buf, buf_size, index)
+
+        workers = [threading.Thread(target=_run, args=(i,)) for i in range(thread_count)]
+        for t in workers:
+            t.start()
+        for t in workers:
+            t.join()
+        status = next((st for st in statuses if st != ASTCENC_SUCCESS), ASTCENC_SUCCESS)
+
     astcenc.astcenc_context_free(context)
 
     if status != ASTCENC_SUCCESS:
