@@ -7,6 +7,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import com.example.bd2modmanager.i18n.tr
+import com.example.bd2modmanager.i18n.trf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,7 +36,7 @@ fun SelectionRow(label: String, value: String, onClick: () -> Unit) {
                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
             )
             Spacer(Modifier.width(8.dp))
-            Icon(Icons.Default.FolderOpen, contentDescription = "Select", tint = MaterialTheme.colorScheme.secondary)
+            Icon(Icons.Default.FolderOpen, contentDescription = tr("Select"), tint = MaterialTheme.colorScheme.secondary)
         }
     }
 }
@@ -42,7 +44,7 @@ fun SelectionRow(label: String, value: String, onClick: () -> Unit) {
 @Composable
 fun InstallJobRow(installJob: InstallJob) {
     Column(modifier = Modifier.padding(vertical = 8.dp)) {
-        Text("Target: ${installJob.job.hashedName.take(12)}...", style = MaterialTheme.typography.labelLarge)
+        Text(trf("Target: {name}...", "name" to installJob.job.hashedName.take(12)), style = MaterialTheme.typography.labelLarge)
         Spacer(Modifier.height(4.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             val statusIcon = when (installJob.status) {
@@ -52,15 +54,15 @@ fun InstallJobRow(installJob: InstallJob) {
                 is JobStatus.Finished -> Icons.Default.CheckCircle
                 is JobStatus.Failed -> Icons.Default.Error
             }
-            Icon(statusIcon, contentDescription = "Status", modifier = Modifier.size(20.dp))
+            Icon(statusIcon, contentDescription = tr("Status"), modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Column(modifier = Modifier.weight(1f)) {
                 val progressMessage = when (val status = installJob.status) {
                     is JobStatus.Downloading -> status.progressMessage
                     is JobStatus.Installing -> status.progressMessage
                     is JobStatus.Failed -> status.displayMessage
-                    is JobStatus.Finished -> status.warning ?: "Finished successfully!"
-                    is JobStatus.Pending -> "Waiting in queue..."
+                    is JobStatus.Finished -> status.warning ?: tr("Finished successfully!")
+                    is JobStatus.Pending -> tr("Waiting in queue...")
                 }
                 Text(progressMessage, style = MaterialTheme.typography.bodySmall)
                 if (installJob.status is JobStatus.Downloading || installJob.status is JobStatus.Installing) {
