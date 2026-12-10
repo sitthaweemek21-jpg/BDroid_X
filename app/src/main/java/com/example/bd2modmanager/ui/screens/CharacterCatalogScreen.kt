@@ -206,6 +206,7 @@ fun CharacterCatalogScreen(
     var listMode by rememberSaveable { mutableStateOf(false) }
     var onlyWithMods by rememberSaveable { mutableStateOf(false) }
     var onlyUnlisted by rememberSaveable { mutableStateOf(false) }
+    var onlyNpc by rememberSaveable { mutableStateOf(false) }
     var folderNames by rememberSaveable { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
 
@@ -244,7 +245,7 @@ fun CharacterCatalogScreen(
             val known = entries.mapNotNull { fileIdOf(it) }.toHashSet()
             modsByFileId.keys.filterNotNull().filter { it !in known }.sorted().map { id ->
                 CatalogEntry(
-                    id = id, character = id.uppercase(), costume = "New / Unlisted",
+                    id = id, character = id.uppercase(), costume = if (id.startsWith("npc", ignoreCase = true)) "NPC" else "New / Unlisted",
                     url = "", flags = 0, num = 0, unlisted = true
                 )
             }
@@ -259,11 +260,12 @@ fun CharacterCatalogScreen(
         return modsByFileId[key].orEmpty().sortedWith(order)
     }
 
-    val filtered = remember(allEntries, query, show, sort, onlyWithMods, onlyUnlisted, modsByFileId, modTimes) {
+    val filtered = remember(allEntries, query, show, sort, onlyWithMods, onlyUnlisted, onlyNpc, modsByFileId, modTimes) {
         val q = query.trim().lowercase()
         val list = allEntries.filter {
             show.accepts(it) &&
-                (!onlyUnlisted || it.unlisted) &&
+                (!onlyUnlisted || (it.unlisted && !it.isNpc)) &&
+                (!onlyNpc || it.isNpc) &&
                 (!onlyWithMods || modsFor(it).isNotEmpty()) &&
                 (q.isEmpty() || (it.character + " " + it.id + " " + it.costume).lowercase().contains(q))
         }
@@ -346,6 +348,12 @@ fun CharacterCatalogScreen(
                 selected = onlyUnlisted,
                 onClick = { onlyUnlisted = !onlyUnlisted },
                 label = { Text(tr("Unlisted only")) }
+            )
+            Spacer(Modifier.width(8.dp))
+            FilterChip(
+                selected = onlyNpc,
+                onClick = { onlyNpc = !onlyNpc },
+                label = { Text(tr("NPC only")) }
             )
             Spacer(Modifier.width(8.dp))
             FilterChip(

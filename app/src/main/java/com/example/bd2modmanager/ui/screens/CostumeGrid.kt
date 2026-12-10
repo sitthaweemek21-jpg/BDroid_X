@@ -1,6 +1,7 @@
 package com.example.bd2modmanager.ui.screens
 
 import com.example.bd2modmanager.i18n.tr
+import com.example.bd2modmanager.i18n.trf
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -107,7 +108,7 @@ fun CostumeGridScreen(
             )
             Spacer(Modifier.width(12.dp))
             Text(
-                text = "Idle $idleTotal  -  Cutscene $cutsceneTotal",
+                text = trf("Idle {idle}  -  Cutscene {cutscene}", "idle" to idleTotal, "cutscene" to cutsceneTotal),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -116,7 +117,7 @@ fun CostumeGridScreen(
         if (visible.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
-                    text = if (costumes.isEmpty()) "Character list not loaded yet." else "No costumes with mods.",
+                    text = if (costumes.isEmpty()) tr("Character list not loaded yet.") else tr("No costumes with mods."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
