@@ -294,9 +294,19 @@ function setupEventListeners() {
     // Panel Collapse Logic
     const mainPanel = getById('main');
     const toggleButton = getById('toggle-button');
+    const landscapeQuery = window.matchMedia('(orientation: landscape)');
     const updateButtonText = () => {
-        toggleButton.innerText = mainPanel.classList.contains('side-collapsed') ? '▴' : '▾';
+        const collapsed = mainPanel.classList.contains('side-collapsed');
+        // landscape: the panel slides in from the right edge; portrait: from the bottom
+        toggleButton.innerText = landscapeQuery.matches ? (collapsed ? '◂' : '▸') : (collapsed ? '▴' : '▾');
     };
+    landscapeQuery.addEventListener('change', () => {
+        updateButtonText();
+        setTimeout(() => {
+            window.dispatchEvent(new Event('resize'));
+            resetPosition();
+        }, 250);
+    });
     toggleButton.addEventListener('click', () => {
         mainPanel.classList.toggle('side-collapsed');
         updateButtonText();

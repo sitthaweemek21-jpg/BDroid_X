@@ -25,28 +25,63 @@
         return null;
     };
 
-    // world vertices (x,y pairs) of a region / mesh attachment, or null for other attachment types
+    const allFinite = (v) => {
+        for (let i = 0; i < v.length; i++) if (!isFinite(v[i])) return false;
+        return true;
+    };
+
+    // world vertices (x,y pairs) of a region / mesh attachment, or null for other attachment types.
+    // Older runtimes (3.x / 4.0) want the bone for region attachments, 4.1+ wants the slot: try both.
     const worldVerts = (att, slot) => {
-        try {
-            if (typeof att.computeWorldVertices !== 'function') return null;
-            if (att.triangles && att.worldVerticesLength) {
+        if (typeof att.computeWorldVertices !== 'function') return null;
+        if (att.triangles && att.worldVerticesLength) {
+            try {
                 const v = new Float32Array(att.worldVerticesLength);
                 att.computeWorldVertices(slot, 0, att.worldVerticesLength, v, 0, 2);
-                return { v, tris: att.triangles, hull: Math.max(3, (att.hullLength || att.worldVerticesLength) / 2) };
+                if (allFinite(v)) {
+                    return { v, tris: att.triangles, hull: Math.max(3, (att.hullLength || att.worldVerticesLength) / 2) };
+                }
+            } catch (err) { /* not a mesh we can read */ }
+            return null;
+        }
+        if (att.offset && att.offset.length === 8) {
+            for (const arg of [slot.bone, slot]) {
+                try {
+                    const v = new Float32Array(8);
+                    att.computeWorldVertices(arg, v, 0, 2);
+                    if (allFinite(v)) return { v, tris: [0, 1, 2, 2, 3, 0], hull: 4 };
+                } catch (err) { /* try the other signature */ }
             }
-            if (att.offset && att.offset.length === 8) {
-                const v = new Float32Array(8);
-                att.computeWorldVertices(slot, v, 0, 2);
-                return { v, tris: [0, 1, 2, 2, 3, 0], hull: 4 };
-            }
-        } catch (err) {
-            console.warn('part picker: computeWorldVertices failed', err);
         }
         return null;
     };
 
-    // skeleton world -> pixi container local (the runtime flips y when skeleton.scaleY < 0)
-    const toLocalY = (spineObj, y) => (spineObj.skeleton.scaleY < 0 ? y : -y);
+    // skeleton world y -> pixi container local y. Found by comparing the model's pixi bounds with the
+    // raw vertex range, because runtimes differ in whether they already flip y.
+    let ySign = 1;
+    const calibrate = (spineObj) => {
+        let rawMin = Infinity, rawMax = -Infinity;
+        for (const slot of spineObj.skeleton.drawOrder) {
+            const att = slot.getAttachment();
+            if (!att || slot.color.a <= 0.01 || !regionOf(att, slot)) continue;
+            const w = worldVerts(att, slot);
+            if (!w) continue;
+            for (let i = 1; i < w.v.length; i += 2) {
+                if (w.v[i] < rawMin) rawMin = w.v[i];
+                if (w.v[i] > rawMax) rawMax = w.v[i];
+            }
+        }
+        let b = null;
+        try { b = spineObj.getLocalBounds(); } catch (err) { /* fall back below */ }
+        if (!b || !(b.height > 0) || !isFinite(rawMin)) {
+            ySign = spineObj.skeleton.scaleY < 0 ? 1 : -1;
+            return;
+        }
+        const same = Math.abs(b.y - rawMin) + Math.abs(b.y + b.height - rawMax);
+        const flip = Math.abs(b.y + rawMax) + Math.abs(b.y + b.height + rawMin);
+        ySign = same <= flip ? 1 : -1;
+    };
+    const toLocalY = (spineObj, y) => y * ySign;
 
     const inTri = (px, py, ax, ay, bx, by, cx, cy) => {
         const d1 = (px - bx) * (ay - by) - (ax - bx) * (py - by);
@@ -61,6 +96,7 @@
     const pickAt = (cx, cy) => {
         const spineObj = getSpine();
         if (!spineObj || !spineObj.skeleton) return [];
+        calibrate(spineObj);
         const p = spineObj.toLocal(new PIXI.Point(cx, cy));
         const hits = [];
         const order = spineObj.skeleton.drawOrder;
@@ -95,60 +131,74 @@
         return n;
     };
 
-    // cut piece restored to its original orientation
-    const pieceCanvas = (region) => {
-        const page = region.page;
-        const img = page && pageImages[page.name];
-        if (!img) return null;
-        const rotated = region.degrees === 90;
-        const w = region.width, h = region.height;
-        const c = createTag('canvas');
-        c.width = w; c.height = h;
-        const ctx = c.getContext('2d');
-        if (rotated) {
-            // the piece is stored turned 90 degrees clockwise: it occupies h x w on the page
-            ctx.setTransform(0, -1, 1, 0, 0, h);
-            ctx.drawImage(img, region.x, region.y, h, w, 0, 0, h, w);
-        } else {
-            ctx.drawImage(img, region.x, region.y, w, h, 0, 0, w, h);
+    const pageImage = (page) => {
+        if (!page) return null;
+        if (typeof pageImages !== 'undefined' && pageImages[page.name]) return pageImages[page.name];
+        const bt = page.baseTexture || (page.texture && page.texture.baseTexture);
+        const res = bt && bt.resource;
+        return (res && res.source) || null;
+    };
+
+    // where a region sits on its atlas page: x, y, original size (w x h) and whether it is stored turned 90 degrees
+    const regionInfo = (r) => {
+        const page = r.page;
+        let x = r.x, y = r.y, w = r.width, h = r.height;
+        let rot = r.degrees === 90 || r.rotate === true || r.rotate === 90;
+        const tx = r.texture;
+        if (tx && tx.frame && typeof tx.frame.width === 'number') {
+            // PixiJS texture: the frame is the rectangle as stored on the page
+            x = tx.frame.x; y = tx.frame.y;
+            rot = !!tx.rotate;
+            w = rot ? tx.frame.height : tx.frame.width;
+            h = rot ? tx.frame.width : tx.frame.height;
         }
+        const img = pageImage(page);
+        return {
+            name: r.name, page, img, x, y, w, h, rot,
+            pageW: rot ? h : w, pageH: rot ? w : h,
+            pageSizeW: (page && page.width) || (img && img.width) || 0,
+            pageSizeH: (page && page.height) || (img && img.height) || 0,
+        };
+    };
+
+    // cut piece restored to its original orientation
+    const pieceCanvas = (i) => {
+        if (!i.img) return null;
+        const c = createTag('canvas');
+        c.width = i.w; c.height = i.h;
+        const ctx = c.getContext('2d');
+        if (i.rot) {
+            // stored turned 90 degrees clockwise: turn it back
+            ctx.setTransform(0, -1, 1, 0, 0, i.pageW);
+        }
+        ctx.drawImage(i.img, i.x, i.y, i.pageW, i.pageH, 0, 0, i.pageW, i.pageH);
         c.className = 'pick-piece';
         return c;
     };
 
     // whole atlas page, scaled down, with the piece marked
-    const pageCanvas = (region) => {
-        const page = region.page;
-        const img = page && pageImages[page.name];
-        if (!img) return null;
-        const maxW = 240;
-        const s = Math.min(1, maxW / img.width);
+    const pageCanvas = (i) => {
+        if (!i.img) return null;
+        const s = Math.min(1, 240 / i.img.width);
         const c = createTag('canvas');
-        c.width = Math.round(img.width * s);
-        c.height = Math.round(img.height * s);
+        c.width = Math.round(i.img.width * s);
+        c.height = Math.round(i.img.height * s);
         const ctx = c.getContext('2d');
         ctx.fillStyle = '#555';
         ctx.fillRect(0, 0, c.width, c.height);
-        ctx.drawImage(img, 0, 0, c.width, c.height);
-        const rotated = region.degrees === 90;
-        const rw = rotated ? region.height : region.width;
-        const rh = rotated ? region.width : region.height;
+        ctx.drawImage(i.img, 0, 0, c.width, c.height);
         ctx.fillStyle = 'rgba(255,64,64,0.35)';
-        ctx.fillRect(region.x * s, region.y * s, rw * s, rh * s);
+        ctx.fillRect(i.x * s, i.y * s, i.pageW * s, i.pageH * s);
         ctx.strokeStyle = '#ff4040';
         ctx.lineWidth = 2;
-        ctx.strokeRect(region.x * s, region.y * s, rw * s, rh * s);
+        ctx.strokeRect(i.x * s, i.y * s, i.pageW * s, i.pageH * s);
         c.className = 'pick-page';
         return c;
     };
 
     const showDetail = (box, hit) => {
         box.replaceChildren();
-        const r = hit.region;
-        const page = r.page;
-        const rotated = r.degrees === 90;
-        const rw = rotated ? r.height : r.width;
-        const rh = rotated ? r.width : r.height;
+        const i = regionInfo(hit.region);
         const line = (k, v) => {
             const row = el('div', 'pick-line');
             row.append(el('span', 'pick-key', k), el('span', 'pick-val', v));
@@ -156,14 +206,15 @@
         };
         line('Slot', hit.slot.data.name);
         line('Attachment', hit.attachment.name || '-');
-        line('Region', r.name || '-');
-        line('Page file', page ? page.name : '?');
-        line('Position', `x ${r.x}, y ${r.y} (page ${page ? page.width + 'x' + page.height : '?'})`);
-        line('Size', `${r.width} x ${r.height}${rotated ? ' (stored rotated, on page ' + rw + ' x ' + rh + ')' : ''}`);
-        const piece = pieceCanvas(r);
+        line('Region', i.name || '-');
+        line('Page file', i.page ? i.page.name : '?');
+        line('Position', `x ${i.x}, y ${i.y} (page ${i.pageSizeW}x${i.pageSizeH})`);
+        line('Size', `${i.w} x ${i.h}${i.rot ? ' (stored rotated, on page ' + i.pageW + ' x ' + i.pageH + ')' : ''}`);
+        const piece = pieceCanvas(i);
         if (piece) box.append(el('div', 'pick-caption', 'This piece'), piece);
-        const pg = pageCanvas(r);
+        const pg = pageCanvas(i);
         if (pg) box.append(el('div', 'pick-caption', 'Where it sits on the page'), pg);
+        if (!piece) box.append(el('div', 'pick-empty', 'Atlas image not available for preview.'));
     };
 
     const render = (hits) => {
