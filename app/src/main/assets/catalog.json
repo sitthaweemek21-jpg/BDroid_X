@@ -826,9 +826,9 @@
      "url": "https://browndust2modding.pages.dev/INDEX_files/illust-inven-char004202-200.webp"
     },
     {
-     "id": "0042XX",
+     "id": "004292",
      "costume": "Miracle Present",
-     "flags": 0,
+     "flags": 3,
      "num": 235,
      "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char004292_235.webp"
     },
@@ -1844,9 +1844,16 @@
     {
      "id": "068002",
      "costume": "Dominant Santa",
-     "flags": 1,
+     "flags": 3,
      "num": 236,
      "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char068002_236.webp"
+    },
+    {
+     "id": "068092",
+     "costume": "Ace Hunter",
+     "flags": 3,
+     "num": 237,
+     "url": "https://browndust2modding.pages.dev/INDEX_files/illust_inven_char068092_237.webp"
     }
    ]
   },
