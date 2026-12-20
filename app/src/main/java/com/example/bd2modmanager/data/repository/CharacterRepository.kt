@@ -70,6 +70,7 @@ class CharacterRepository(private val context: Context) {
      */
     suspend fun updateCharacterData(quality: String, force: Boolean = false): String {
         return withContext(Dispatchers.IO) {
+            refreshLiveCatalog(force)
             var status = "FAILED"
             try {
                 if (!Python.isStarted()) {
@@ -108,6 +109,33 @@ class CharacterRepository(private val context: Context) {
             }
             applyLut(parseCharacterJson())
             status
+        }
+    }
+
+    /**
+     * Called (on an IO thread) after catalog_live.json / portraits_live.json were rewritten from the
+     * community page, so UI caches can reload.
+     */
+    @Volatile
+    var onLiveCatalogUpdated: (() -> Unit)? = null
+
+    /**
+     * Rebuilds the character catalog and portraits from the community page so newly released
+     * characters show up without an app update. Never throws: the built-in assets remain the fallback.
+     */
+    private fun refreshLiveCatalog(force: Boolean) {
+        try {
+            if (!Python.isStarted()) {
+                Python.start(com.chaquo.python.android.AndroidPlatform(context))
+            }
+            val scraper = Python.getInstance().getModule("character_scraper")
+            val seed = CharacterCatalog.bundledText(context)
+            val result = scraper.callAttr("update_catalog_data", context.filesDir.absolutePath, seed, force).asList()
+            val status = result[0].toString()
+            println("Live catalog refresh: $status - ${result[1]}")
+            if (status == "SUCCESS") onLiveCatalogUpdated?.invoke()
+        } catch (e: Exception) {
+            println("Live catalog refresh failed, using built-in catalog. Error: ${e.message}")
         }
     }
 
