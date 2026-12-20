@@ -9,7 +9,7 @@
   "Newest mod added to folder": "ม็อดที่เพิ่มลงโฟลเดอร์ล่าสุด",
   "Idle": "ท่าปกติ (Idle)",
   "Cutscene": "ฉากคัตซีน",
-  "Dating": "ฉากเดต",
+  "Dating": "Dating",
   "Other": "อื่น ๆ",
   "Grid": "ตาราง",
   "List": "รายการ",
@@ -167,5 +167,8 @@
   "No installed mods were found to remove.": "ไม่พบ mod ที่ติดตั้งไว้ให้ถอน",
   "Restoring {current}/{total}...": "กำลังกู้คืน {current}/{total}...",
   "Done: {restored} restored from backup, {removed} removed (the game will download them again).": "เสร็จแล้ว: กู้จากไฟล์สำรอง {restored} รายการ, ลบ {removed} รายการ (เกมจะโหลดใหม่เอง)",
-  "Done: {restored} restored, {removed} removed, {failed} failed. Try again or use the single restore button.": "เสร็จแล้ว: กู้คืน {restored}, ลบ {removed}, ไม่สำเร็จ {failed} ลองอีกครั้งหรือใช้ปุ่มกู้คืนรายตัว"
+  "Done: {restored} restored, {removed} removed, {failed} failed. Try again or use the single restore button.": "เสร็จแล้ว: กู้คืน {restored}, ลบ {removed}, ไม่สำเร็จ {failed} ลองอีกครั้งหรือใช้ปุ่มกู้คืนรายตัว",
+  "Has IDLE": "มี IDLE",
+  "Has CUTSCENE": "มี CUTSCENE",
+  "Only one of them": "มีแค่อย่างใดอย่างหนึ่ง"
 }

@@ -8,6 +8,7 @@ let skinList = getById('skins');
 let animationList = getById('animations');
 let availableAnimations = [];
 let currentSpeed = 1;
+const pageImages = {}; // atlas page file name -> loaded Image (used by the part picker)
 
 // PIXI.js app setup (PixiJS 7)
 const app = new PIXI.Application({
@@ -153,6 +154,7 @@ async function loadSkeletonData(skelUrl, atlasUrl) {
     const [, skelBuffer] = await Promise.all([
         Promise.all(atlas.pages.map(async (page) => {
             const image = await loadImage(baseUrl + page.name.split('/').map(encodeURIComponent).join('/'));
+            pageImages[page.name] = image;
             const baseTexture = new PIXI.BaseTexture(image, {
                 alphaMode: page.pma ? PIXI.ALPHA_MODES.PMA : PIXI.ALPHA_MODES.UNPACK,
             });
@@ -332,9 +334,19 @@ function setupEventListeners() {
     // Panel Collapse Logic
     const mainPanel = getById('main');
     const toggleButton = getById('toggle-button');
+    const landscapeQuery = window.matchMedia('(orientation: landscape)');
     const updateButtonText = () => {
-        toggleButton.innerText = mainPanel.classList.contains('side-collapsed') ? '▴' : '▾';
+        const collapsed = mainPanel.classList.contains('side-collapsed');
+        // landscape: the panel slides in from the right edge; portrait: from the bottom
+        toggleButton.innerText = landscapeQuery.matches ? (collapsed ? '◂' : '▸') : (collapsed ? '▴' : '▾');
     };
+    landscapeQuery.addEventListener('change', () => {
+        updateButtonText();
+        setTimeout(() => {
+            window.dispatchEvent(new Event('resize'));
+            resetPosition();
+        }, 250);
+    });
     toggleButton.addEventListener('click', () => {
         mainPanel.classList.toggle('side-collapsed');
         updateButtonText();

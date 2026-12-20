@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -53,6 +54,7 @@ import androidx.compose.material3.TriStateCheckbox
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -102,10 +104,12 @@ private val MissingGrey = Color(0xFF9E9E9E)
 
 private enum class ShowFilter(val label: String) {
     ALL("All"),
+    HAS_IDLE("Has IDLE"),
+    HAS_CUT("Has CUTSCENE"),
     BOTH("IDLE + CUTSCENE"),
-    IDLE("IDLE only"),
-    CUTSCENE("CUTSCENE only"),
-    NONE("Neither")
+    ONE("Only one of them"),
+    NEITHER("Neither"),
+    DATING("Dating")
 }
 
 private enum class SortMode(val label: String) {
@@ -121,12 +125,45 @@ private enum class ModKind(val icon: ImageVector, val color: Color, val label: S
     OTHER(Icons.Default.Category, OtherPurple, "Other")
 }
 
-private fun ShowFilter.accepts(e: CatalogEntry) = when (this) {
-    ShowFilter.ALL -> true
-    ShowFilter.BOTH -> e.flags == 3
-    ShowFilter.IDLE -> e.flags == 1
-    ShowFilter.CUTSCENE -> e.flags == 2
-    ShowFilter.NONE -> e.flags == 0
+/**
+ * [flags] = effective idle/cutscene bits (bit 1 idle, bit 2 cutscene) of the costume on the community page.
+ * [neverCut] = 4-star style costumes that never get a cutscene: they do not count as "missing a cutscene".
+ * Dating art only matches DATING; NPCs (idle only) only show under ALL / the NPC chip.
+ */
+private fun ShowFilter.accepts(e: CatalogEntry, neverCut: Set<String>): Boolean {
+    if (this == ShowFilter.ALL) return true
+    val dating = e.id.startsWith("illust_dating", ignoreCase = true)
+    if (this == ShowFilter.DATING) return dating
+    if (dating || e.isNpc || e.unlisted) return false
+    val idle = e.hasIdle
+    val cut = e.hasCutscene
+    return when (this) {
+        ShowFilter.HAS_IDLE -> idle
+        ShowFilter.HAS_CUT -> cut
+        ShowFilter.BOTH -> idle && cut
+        // exactly one of the two; "idle without cutscene" of a 4-star costume is normal, so it is left out
+        ShowFilter.ONE -> (cut && !idle) || (idle && !cut && e.id !in neverCut)
+        ShowFilter.NEITHER -> !idle && !cut
+        else -> true
+    }
+}
+
+/** Ids of costumes that have an idle but never a cutscene (4-star): idle-only rows of the built-in catalog. */
+private fun neverCutIds(context: Context): Set<String> = try {
+    val text = CharacterCatalog.bundledText(context) ?: ""
+    val out = HashSet<String>()
+    val chars = org.json.JSONObject(text).getJSONArray("characters")
+    for (i in 0 until chars.length()) {
+        val arr = chars.getJSONObject(i).getJSONArray("entries")
+        for (j in 0 until arr.length()) {
+            val e = arr.getJSONObject(j)
+            val id = e.getString("id")
+            if (e.optInt("flags", 0) == 1 && id.all { it.isDigit() }) out.add(id)
+        }
+    }
+    out
+} catch (_: Exception) {
+    emptySet()
 }
 
 /** Game file id a catalog entry corresponds to ("char000101", "illust_dating7"), or null if unknown. */
@@ -148,8 +185,12 @@ private fun kindOf(mod: ModInfo, fileId: String?): ModKind = when {
 private fun isDating(fileId: String?) = fileId != null && fileId.startsWith("illust_dating")
 
 /** Slots shown for a costume: dating art has one, normal costumes have idle + cutscene. */
-private fun slotsFor(fileId: String?): List<ModKind> =
-    if (isDating(fileId)) listOf(ModKind.DATING) else listOf(ModKind.IDLE, ModKind.CUTSCENE)
+private fun slotsFor(fileId: String?, noCut: Boolean = false): List<ModKind> =
+    when {
+        isDating(fileId) -> listOf(ModKind.DATING)
+        noCut -> listOf(ModKind.IDLE)
+        else -> listOf(ModKind.IDLE, ModKind.CUTSCENE)
+    }
 
 /** Mod uri string -> last-modified time of that mod in the user's folder (one query for the whole folder). */
 private fun readModTimes(context: Context, dirUri: Uri?): Map<String, Long> {
@@ -210,6 +251,7 @@ fun CharacterCatalogScreen(
     var onlyNpc by rememberSaveable { mutableStateOf(false) }
     var folderNames by rememberSaveable { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
+    val neverCut = remember { neverCutIds(context.applicationContext) }
 
     val show = ShowFilter.valueOf(showName)
     val sort = SortMode.valueOf(sortName)
@@ -261,10 +303,10 @@ fun CharacterCatalogScreen(
         return modsByFileId[key].orEmpty().sortedWith(order)
     }
 
-    val filtered = remember(allEntries, query, show, sort, onlyWithMods, onlyUnlisted, onlyNpc, modsByFileId, modTimes) {
+    val filtered = remember(allEntries, query, show, sort, onlyWithMods, onlyUnlisted, onlyNpc, modsByFileId, modTimes, neverCut) {
         val q = query.trim().lowercase()
         val list = allEntries.filter {
-            show.accepts(it) &&
+            (onlyNpc || show.accepts(it, neverCut)) &&
                 (!onlyUnlisted || (it.unlisted && !it.isNpc)) &&
                 (!onlyNpc || it.isNpc) &&
                 (!onlyWithMods || modsFor(it).isNotEmpty()) &&
@@ -273,15 +315,26 @@ fun CharacterCatalogScreen(
         when (sort) {
             SortMode.NEWEST_CATALOG -> list.sortedByDescending { it.num }
             // costumes whose mod was added to the folder most recently first; costumes without a mod last
-            SortMode.NEWEST_FOLDER -> list.sortedWith(
-                compareByDescending<CatalogEntry> { e ->
-                    modsFor(e).maxOfOrNull { modTimes[it.uri.toString()] ?: 0L } ?: 0L
-                }.thenByDescending { it.num }
-            )
+            SortMode.NEWEST_FOLDER -> {
+                // compute the time once per costume, not on every comparison
+                val latest = HashMap<String, Long>(list.size * 2)
+                list.forEach { e ->
+                    latest[e.id] = modsFor(e).maxOfOrNull { modTimes[it.uri.toString()] ?: 0L } ?: 0L
+                }
+                list.sortedWith(
+                    compareByDescending<CatalogEntry> { latest[it.id] ?: 0L }.thenByDescending { it.num }
+                )
+            }
             SortMode.NAME -> list.sortedWith(compareBy<CatalogEntry, String>(String.CASE_INSENSITIVE_ORDER) { it.character })
         }
     }
     val ownedCount = filtered.count { modsFor(it).isNotEmpty() }
+
+    // any filter / sort / search change starts the list from the top instead of keeping a stale scroll position
+    val gridState = rememberLazyGridState()
+    LaunchedEffect(show, sort, onlyWithMods, onlyUnlisted, onlyNpc, query) {
+        gridState.scrollToItem(0)
+    }
 
     Column(modifier = modifier) {
         Row(
@@ -302,7 +355,7 @@ fun CharacterCatalogScreen(
                     Icon(
                         Icons.Default.FilterList,
                         contentDescription = tr("Filter"),
-                        tint = if (show != ShowFilter.ALL || sort != SortMode.NAME)
+                        tint = if (show != ShowFilter.ALL || sort != SortMode.NAME || onlyWithMods || onlyUnlisted || onlyNpc)
                             MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                     )
                 }
@@ -393,16 +446,18 @@ fun CharacterCatalogScreen(
             @Composable
             fun Item(e: CatalogEntry, showCharacter: Boolean) {
                 val key = fileIdOf(e)
+                val noCut = e.isNpc || e.id in neverCut
                 val cellMods = modsFor(e)
                 val selected = cellMods.isNotEmpty() && cellMods.all { it.uri in selectedMods }
                 if (listMode) {
-                    CatalogRow(e, key, cellMods, selected, folderNames, onToggle, onPreview)
+                    CatalogRow(e, key, cellMods, selected, folderNames, noCut, onToggle, onPreview)
                 } else {
-                    CatalogCard(e, key, cellMods, selected, showCharacter, folderNames, onToggle, onPreview)
+                    CatalogCard(e, key, cellMods, selected, showCharacter, folderNames, noCut, onToggle, onPreview)
                 }
             }
 
             LazyVerticalGrid(
+                state = gridState,
                 columns = if (listMode) GridCells.Fixed(1) else GridCells.Adaptive(110.dp),
                 modifier = Modifier.fillMaxSize(),
                 // extra bottom space so the floating buttons never cover the last row
@@ -688,6 +743,7 @@ private fun CatalogCard(
     selected: Boolean,
     showCharacter: Boolean,
     folderNames: Boolean,
+    noCut: Boolean,
     onToggle: (List<ModInfo>) -> Unit,
     onPreview: (ModInfo) -> Unit
 ) {
@@ -713,7 +769,7 @@ private fun CatalogCard(
                 val has = cellMods.any { kindOf(it, fileId) == ModKind.DATING }
                 DatingBadge(has)
             } else {
-                slotsFor(fileId).forEach { kind ->
+                slotsFor(fileId, noCut).forEach { kind ->
                     val n = cellMods.count { kindOf(it, fileId) == kind }
                     if (n > 0) CountBadge(kind.icon, n, kind.color) else MissingBadge(kind.icon)
                 }
@@ -792,6 +848,7 @@ private fun CatalogRow(
     cellMods: List<ModInfo>,
     selected: Boolean,
     folderNames: Boolean,
+    noCut: Boolean,
     onToggle: (List<ModInfo>) -> Unit,
     onPreview: (ModInfo) -> Unit
 ) {
@@ -834,7 +891,7 @@ private fun CatalogRow(
             }
             Spacer(Modifier.width(8.dp))
             Column(verticalArrangement = Arrangement.spacedBy(4.dp), horizontalAlignment = Alignment.End) {
-                slotsFor(fileId).forEach { kind ->
+                slotsFor(fileId, noCut).forEach { kind ->
                     StatusPill(kind, cellMods.count { kindOf(it, fileId) == kind })
                 }
             }

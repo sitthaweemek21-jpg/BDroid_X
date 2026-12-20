@@ -20,6 +20,15 @@
     <button id="toggle-button"></button>
     <div id="side">
         <div class="control-group">
+            <div class="control-group-title">Part Picker</div>
+            <div class="row">
+                <label for="pick-toggle">Tap the model to pick a part</label>
+                <input type="checkbox" id="pick-toggle">
+            </div>
+            <div id="pick-result" class="pick-result"><div class="pick-empty">Turn on, then tap the model.</div></div>
+        </div>
+
+        <div class="control-group">
             <div class="control-group-title">Playback</div>
             <div class="row">
                 <label for="zoom">Zoom</label>
@@ -64,5 +73,6 @@
 </main>
 <script src="js/util.js"></script>
 <script src="preview_renderer.js"></script>
+<script src="part_picker.js"></script>
 </body>
 </html>
