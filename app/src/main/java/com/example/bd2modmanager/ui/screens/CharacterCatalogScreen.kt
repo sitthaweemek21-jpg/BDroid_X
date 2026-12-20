@@ -189,7 +189,8 @@ fun CharacterCatalogScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val entries by produceState(initialValue = emptyList<CatalogEntry>()) {
+    val catalogVersion by viewModel.catalogVersion.collectAsState()
+    val entries by produceState(initialValue = emptyList<CatalogEntry>(), catalogVersion) {
         value = withContext(Dispatchers.IO) { CharacterCatalog.load(context.applicationContext) }
     }
     val fileIds by produceState<Map<String, String>?>(initialValue = null, mods) {
