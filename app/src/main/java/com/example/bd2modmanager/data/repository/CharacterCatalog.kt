@@ -3,6 +3,7 @@ package com.example.bd2modmanager.data.repository
 import android.content.Context
 import android.util.Log
 import org.json.JSONObject
+import java.io.File
 
 /** One costume / illustration in the built-in character catalog. */
 data class CatalogEntry(
@@ -27,11 +28,40 @@ data class CatalogEntry(
     val displayId: String get() = if (id.firstOrNull()?.isDigit() == true) "char$id" else id
 }
 
-/** Reads assets/catalog.json (generated from bd2_characters.html). Images are loaded by Coil. */
+/**
+ * Reads the character catalog. The file refreshed from the community page (catalog_live.json in
+ * the app's files dir) wins; assets/catalog.json is the built-in fallback. Images are loaded by Coil.
+ */
 object CharacterCatalog {
 
-    fun load(context: Context): List<CatalogEntry> = try {
-        val text = context.assets.open("catalog.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+    const val LIVE_FILENAME = "catalog_live.json"
+
+    fun load(context: Context): List<CatalogEntry> {
+        val live = File(context.filesDir, LIVE_FILENAME)
+        if (live.exists()) {
+            try {
+                val parsed = parse(live.readText(Charsets.UTF_8))
+                if (parsed.isNotEmpty()) return parsed
+            } catch (e: Exception) {
+                Log.w("CharacterCatalog", "Could not read $LIVE_FILENAME, using built-in: ${e.message}")
+            }
+        }
+        return try {
+            parse(context.assets.open("catalog.json").bufferedReader(Charsets.UTF_8).use { it.readText() })
+        } catch (e: Exception) {
+            Log.w("CharacterCatalog", "Could not read catalog.json: ${e.message}")
+            emptyList()
+        }
+    }
+
+    /** Built-in catalog.json text, handed to the scraper so it can keep release-order numbers. */
+    fun bundledText(context: Context): String? = try {
+        context.assets.open("catalog.json").bufferedReader(Charsets.UTF_8).use { it.readText() }
+    } catch (e: Exception) {
+        null
+    }
+
+    private fun parse(text: String): List<CatalogEntry> {
         val characters = JSONObject(text).getJSONArray("characters")
         val out = ArrayList<CatalogEntry>()
         for (i in 0 until characters.length()) {
@@ -52,9 +82,6 @@ object CharacterCatalog {
                 )
             }
         }
-        out
-    } catch (e: Exception) {
-        Log.w("CharacterCatalog", "Could not read catalog.json: ${e.message}")
-        emptyList()
+        return out
     }
 }
