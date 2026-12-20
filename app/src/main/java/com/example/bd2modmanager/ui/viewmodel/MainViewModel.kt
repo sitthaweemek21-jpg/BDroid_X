@@ -56,6 +56,10 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
 
     private lateinit var characterRepository: CharacterRepository
     private lateinit var portraitCatalog: PortraitCatalog
+
+    private val _catalogVersion = MutableStateFlow(0)
+    /** Bumps whenever the live character catalog was refreshed from the web. */
+    val catalogVersion: StateFlow<Int> = _catalogVersion.asStateFlow()
     private lateinit var modRepository: ModRepository
 
     val modSourceDirectoryUri: StateFlow<Uri?> = savedStateHandle.getStateFlow("mod_source_dir_uri", null)
@@ -165,6 +169,10 @@ class MainViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel(
         characterRepository = CharacterRepository(context)
         modRepository = ModRepository(context, characterRepository)
         portraitCatalog = PortraitCatalog(context)
+        characterRepository.onLiveCatalogUpdated = {
+            portraitCatalog.reload()
+            _catalogVersion.value += 1
+        }
         viewModelScope.launch {
             characterRepository.costumes.collect { _costumes.value = it }
         }
